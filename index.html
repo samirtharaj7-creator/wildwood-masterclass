@@ -97,9 +97,6 @@
   .signup { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
   .signup h2 { font-size: 24px; margin-bottom: 4px; }
   .signup .when { color: var(--muted); font-size: 16px; }
-  .step-label { font-size: 14px; color: var(--muted); margin: 18px 0 4px; }
-  .progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
-  .progress i { display: block; height: 100%; width: 50%; background: var(--leaf); transition: width .3s; }
   .step { display: none; flex-direction: column; gap: 14px; margin-top: 18px; }
   .step.active { display: flex; }
   .field label, .choices legend { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
@@ -107,7 +104,12 @@
     width: 100%; height: 48px; padding: 10px 12px; font: 17px var(--body); color: var(--ink);
     border: 1px solid #c6d3cc; border-radius: 6px; background: #fff;
   }
-  .field input:focus { outline: 3px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+  .field textarea {
+    width: 100%; min-height: 96px; padding: 10px 12px; font: 17px/1.45 var(--body); color: var(--ink);
+    border: 1px solid #c6d3cc; border-radius: 6px; background: #fff; resize: vertical;
+  }
+  .field .hint { font-size: 15px; color: var(--muted); margin: -2px 0 8px; }
+  .field textarea:focus, .field input:focus { outline: 3px solid var(--green); outline-offset: 1px; border-color: var(--green); }
   .field .err { display: none; color: #b42318; font-size: 14px; margin-top: 4px; }
   .field.invalid input { border-color: #b42318; }
   .field.invalid .err { display: block; }
@@ -115,7 +117,6 @@
   .choices label { display: flex; align-items: center; gap: 10px; font-size: 16px; padding: 6px 0; cursor: pointer; }
   .choices input { width: 18px; height: 18px; accent-color: var(--green); }
   .signup .btn { width: 100%; margin-top: 4px; }
-  .link-btn { background: none; border: 0; color: var(--muted); font: 16px var(--body); text-decoration: underline; cursor: pointer; align-self: center; min-height: 44px; padding: 10px 18px; }
   .fine { font-size: 14px; color: var(--muted); text-align: center; margin-top: 14px; }
   .done { display: none; }
   .done.show { display: block; }
@@ -260,7 +261,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn, .progress i, .mobile-cta { transition: none; }
+    .btn, .mobile-cta { transition: none; }
   }
   @media (max-width: 900px) {
     .hb-intro { display: none; }
@@ -336,13 +337,11 @@
         <div id="formWrap">
           <h2>Save your spot</h2>
           <p class="when" id="sessionText">Next class: loading…</p>
-          <p class="step-label" id="stepLabel">Step 1 of 2</p>
-          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
           <form id="optin" novalidate>
             <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
 
-            <div class="step active" data-step="1">
+            <div class="step active">
               <div class="field">
                 <label for="name">Your name</label>
                 <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
@@ -353,10 +352,6 @@
                 <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
                 <div class="err" id="email-err" role="alert">Please check your email address.</div>
               </div>
-              <button type="button" class="btn" id="next">Next</button>
-            </div>
-
-            <div class="step" data-step="2">
               <div class="field">
                 <label for="phone">Phone <span style="font-weight:400;color:var(--muted)">(we'll text you a reminder)</span></label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-err">
@@ -370,8 +365,12 @@
                 <label><input type="radio" name="situation" value="Type 1"> Type 1</label>
                 <label><input type="radio" name="situation" value="Family member"> I'm asking for a family member</label>
               </fieldset>
+              <div class="field">
+                <label for="question">Your question for Dr. Steinke <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                <p class="hint" id="question-hint">Send it now and he'll try to answer it during the livestream.</p>
+                <textarea id="question" name="question" rows="3" maxlength="500" aria-describedby="question-hint"></textarea>
+              </div>
               <button type="submit" class="btn" id="submitBtn">Save my spot</button>
-              <button type="button" class="link-btn" id="back">Back</button>
             </div>
           </form>
           <p class="fine">We'll only use your details to send you class information.</p>
@@ -608,11 +607,8 @@ document.addEventListener('click', e => {
 
 function reduceMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
-/* ============ Two-step form ============ */
+/* ============ Sign-up form ============ */
 const form = document.getElementById('optin');
-const steps = form.querySelectorAll('.step');
-const progress = document.getElementById('progressBar');
-const stepLabel = document.getElementById('stepLabel');
 
 // keep ad campaign tags from the URL
 const params = new URLSearchParams(location.search);
@@ -631,23 +627,10 @@ form.querySelectorAll('.field input').forEach(i => {
   i.addEventListener('input', () => i.closest('.field').classList.contains('invalid') && check(i));
 });
 
-function goTo(n) {
-  steps.forEach(s => s.classList.toggle('active', s.dataset.step == n));
-  progress.style.width = n === 1 ? '50%' : '100%';
-  stepLabel.textContent = 'Step ' + n + ' of 2';
-  steps[n - 1].querySelector('input').focus();
-}
-document.getElementById('next').addEventListener('click', () => {
-  const inputs = [...steps[0].querySelectorAll('input')], results = inputs.map(check);
-  if (results.every(Boolean)) goTo(2);
-  else inputs[results.indexOf(false)].focus();
-});
-document.getElementById('back').addEventListener('click', () => goTo(1));
-steps[0].addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('next').click(); } });
-
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!check(form.elements.phone)) { form.elements.phone.focus(); return; }
+  const inputs = [...form.querySelectorAll('.field input')], results = inputs.map(check);
+  if (!results.every(Boolean)) { inputs[results.indexOf(false)].focus(); return; }
   const btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = 'Saving…';
   const data = Object.fromEntries(new FormData(form));
