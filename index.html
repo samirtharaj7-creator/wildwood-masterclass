@@ -96,7 +96,13 @@
   /* form */
   .signup { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
   .signup h2 { font-size: 24px; margin-bottom: 4px; }
-  .signup .when { color: var(--muted); font-size: 16px; }
+  .when { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 14px; background: var(--tint); border: 1px solid var(--line); border-radius: 8px; }
+  .when .cal { flex: none; width: 58px; text-align: center; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .when .cal-m { display: block; background: var(--green); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .08em; padding: 3px 0; }
+  .when .cal-d { display: block; font: 700 24px/1.3 var(--head); color: var(--green-dark); padding: 2px 0 4px; }
+  .when .when-day { display: block; font-weight: 900; font-size: 18px; color: var(--green-dark); line-height: 1.3; }
+  .when .when-time { display: block; font-weight: 700; font-size: 16px; color: var(--ink); }
+  .when .when-where { display: block; font-size: 14px; color: var(--muted); }
   .step { display: none; flex-direction: column; gap: 14px; margin-top: 18px; }
   .step.active { display: flex; }
   .field label, .choices legend { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
@@ -336,7 +342,10 @@
       <div class="signup" id="register">
         <div id="formWrap">
           <h2>Save your spot</h2>
-          <p class="when" id="sessionText">Next class: loading…</p>
+          <div class="when" id="sessionText">
+            <span class="cal" aria-hidden="true"><span class="cal-m" id="calM">DEC</span><span class="cal-d" id="calD">14</span></span>
+            <span><span class="when-day" id="whenDay">Next class</span><span class="when-time" id="whenTime"></span><span class="when-where">Free · Live on YouTube</span></span>
+          </div>
 
           <form id="optin" novalidate>
             <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
@@ -566,9 +575,10 @@ function nextThursdayEastern() {
 }
 const session = CONFIG.sessionDate && new Date(CONFIG.sessionDate) > new Date() ? new Date(CONFIG.sessionDate) : nextThursdayEastern();
 const sessionEnd = new Date(session.getTime() + CONFIG.sessionLengthMinutes * 60000);
-document.getElementById('sessionText').textContent = 'Next class: ' + session.toLocaleString(undefined, {
-  weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-});
+document.getElementById('calM').textContent = session.toLocaleString(undefined, { month: 'short' }).toUpperCase();
+document.getElementById('calD').textContent = session.toLocaleString(undefined, { day: 'numeric' });
+document.getElementById('whenDay').textContent = session.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+document.getElementById('whenTime').textContent = session.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
 const pad = n => String(n).padStart(2, '0');
 function tick() {
