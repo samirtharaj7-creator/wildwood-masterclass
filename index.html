@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/wildwood-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   /* Wildwood brand colors (from wildwoodhealth.org) */
   :root {
@@ -38,7 +38,7 @@
   ::selection { background: #cfe8da; color: var(--green-dark); }
   input { caret-color: var(--green); }
   :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-  .topbar :focus-visible, .final :focus-visible, footer :focus-visible { outline-color: #fff; }
+  .final :focus-visible, footer :focus-visible { outline-color: #fff; }
   h1, h2, h3 { font-family: var(--head); line-height: 1.25; color: var(--green-dark); }
   h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 18px; }
   .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
@@ -46,14 +46,17 @@
   figure { margin: 0; }
 
   /* top bar */
-  .topbar { background: var(--green-dark); color: #e6f2ec; text-align: center; font-size: 15px; padding: 8px 16px; }
-  .topbar b { color: #fff; font-variant-numeric: tabular-nums; }
 
   /* header */
   header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 76px; }
   header img { height: 54px; width: auto; }
-  header .btn { display: none; }
+  header .btn { display: none; justify-self: end; }
+  /* countdown in the sticky header, so it stays visible while scrolling */
+  .hb { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .hb-intro { margin-right: -4px; }
+  .hb b { background: var(--green-dark); color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; padding: 5px 12px; border-radius: 999px; }
+  .hb-short { display: none; }
   header.scrolled .btn { display: inline-block; }
 
   /* buttons */
@@ -70,7 +73,7 @@
   /* hero */
   .hero { background: var(--tint); padding: 56px 0 70px; }
   .hero .intro { text-align: center; max-width: 900px; margin: 0 auto 44px; }
-  .kicker { font-weight: 700; color: var(--green); margin-bottom: 10px; }
+  .kicker { font-weight: 900; font-size: 20px; line-height: 1.4; color: var(--green-dark); margin-bottom: 14px; }
   h1 { font-size: clamp(28px, 3.6vw, 42px); }
   .hero .lead { font-size: 20px; color: var(--muted); margin-top: 16px; }
   .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: start; }
@@ -128,6 +131,9 @@
     width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 13px/24px var(--body); text-align: center; }
   .cover { counter-reset: item; }
   .cover b { color: var(--green-dark); }
+  .cover-intro { margin-bottom: 22px; }
+  .cover li b { display: block; font-size: 19px; margin-bottom: 2px; }
+  .cover-note { margin-top: 22px; font-size: 15px; color: var(--muted); }
   /* text beside a photo */
   .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
   .split.reverse { grid-template-columns: .9fr 1.1fr; }
@@ -144,41 +150,51 @@
   .photo-tall img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 60% 50%; }
   .cover-cta { margin-top: 28px; }
 
-  /* testimonies */
-  .stories { background: var(--tint); }
-  .stories .head { max-width: 720px; margin-bottom: 30px; }
-  .stories .head p { color: var(--muted); }
-  .v-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-  .v-card {
-    grid-column: span 3; position: relative; aspect-ratio: 16/9; border: 0; padding: 0; cursor: pointer; text-align: left;
-    border-radius: 8px; overflow: hidden; background: #000; font: inherit; color: #fff;
+  /* guest stories: dark band with a swipeable row of videos */
+  .stories { background: var(--green-dark); color: #e7f1ec; --edge: max(20px, calc((100vw - 1100px) / 2)); }
+  .stories h2 { color: #fff; }
+  .stories-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .stories .head { max-width: 720px; }
+  .stories .head h2 { margin-bottom: 10px; }
+  .stories .head p { color: #b9d3c5; }
+  .stories :focus-visible { outline-color: var(--gold); }
+  .v-arrows { display: flex; gap: 10px; flex: none; }
+  .v-arrow {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: background .2s, opacity .2s;
   }
-  .v-card.featured { grid-column: span 4; grid-row: span var(--rows, 2); aspect-ratio: 16/9; }
-  /* the list beside the big player */
-  .v-card.side {
-    grid-column: span 2; aspect-ratio: auto; display: flex; align-items: center; gap: 14px; padding: 10px;
-    background: #fff; color: var(--green-dark); border: 1px solid var(--line);
+  .v-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .18); }
+  .v-arrow:disabled { opacity: .3; cursor: default; }
+  .v-track {
+    display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 4px var(--edge) 12px; scroll-padding-inline: var(--edge); scrollbar-width: none;
   }
-  .v-card.side:hover { border-color: var(--mint); }
-  .v-card.side .thumb { position: relative; flex: none; width: 45%; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #000; }
-  .v-card.side .cap { position: static; background: none; padding: 0; font-size: 15px; }
-  .v-card.side .play-btn { width: 40px; height: 28px; border-radius: 7px; }
-  .v-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .v-card .play-btn {
-    position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 56px; height: 40px; border-radius: 10px;
-    background: rgba(20, 102, 71, .92); display: grid; place-items: center;
+  .v-track::-webkit-scrollbar { display: none; }
+  .v-slide { flex: 0 0 min(460px, 42vw); scroll-snap-align: start; }
+  .v-player {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
+    border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .8);
   }
-  .v-card.featured .play-btn { width: 76px; height: 54px; }
-  .v-card:hover .play-btn { background: var(--green-dark); }
-  .v-card .cap {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-weight: 700; font-size: 16px; line-height: 1.35;
-    background: linear-gradient(transparent, rgba(0,0,0,.78));
+  .v-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .v-player:hover img { transform: scale(1.04); }
+  .v-play {
+    position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .2s;
   }
-  .v-card.featured .cap { font-size: 20px; padding: 40px 22px 18px; }
-  .v-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .v-card.side:focus-visible { outline-color: var(--green); }
-  .v-card.playing { cursor: default; }
-  .v-card.playing iframe, .tour.playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .v-play svg { margin-left: 3px; }
+  .v-player:hover .v-play { transform: scale(1.07); }
+  .v-player.playing { cursor: default; }
+  .v-player.playing iframe, .tour.playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .v-dur {
+    position: absolute; z-index: 1; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 4px;
+    background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .v-meta { padding: 14px 2px 0; }
+  .v-tag { font-size: 14px; font-weight: 700; color: var(--mint); }
+  .v-meta h3 { color: #fff; font-size: 20px; margin-top: 4px; }
+  .v-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .v-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); transition: width .25s, background .25s; }
+  .v-dots span.on { width: 24px; background: var(--mint); }
 
   /* who */
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
@@ -247,6 +263,7 @@
     .btn, .progress i, .mobile-cta { transition: none; }
   }
   @media (max-width: 900px) {
+    .hb-intro { display: none; }
     .hero-grid, .fit, .split, .split.reverse, .faq-grid { grid-template-columns: 1fr; }
     .split { gap: 32px; }
     .split.reverse .photo-tall { order: 2; }
@@ -256,22 +273,24 @@
     .about-text { padding-top: 0; }
     .faq-side { position: static; }
     .faq-side img { max-width: 100%; }
-    .v-grid { grid-template-columns: 1fr 1fr; }
-    .v-card, .v-card.side { grid-column: span 1; }
-    .v-card.featured { grid-column: span 2; grid-row: auto; aspect-ratio: 16/9; }
+    .v-slide { flex-basis: 72vw; }
   }
   @media (max-width: 600px) {
     body { font-size: 17px; }
     section { padding: 48px 0; }
     .hero { padding: 36px 0 50px; }
-    header .wrap { height: 64px; }
+    header .wrap { height: 64px; grid-template-columns: auto 1fr; }
     header img { height: 44px; }
+    .hb { justify-self: end; font-size: 14px; gap: 8px; }
+    .hb-long { display: none; }
+    .hb-short { display: inline; }
     header.scrolled .btn { display: none; }
     .signup { padding: 22px 18px; }
     .campus img { height: 200px; }
     .photo-pair { padding: 0 0 40px 20px; }
-    .v-grid { grid-template-columns: 1fr; }
-    .v-card.featured { grid-column: auto; }
+    .v-slide { flex-basis: 84vw; }
+    .v-arrows { display: none; }
+    .v-meta h3 { font-size: 18px; }
     .countdown div { min-width: 64px; }
     .mobile-cta { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 55; transform: translateY(150%); transition: transform .25s; }
     .mobile-cta.show { transform: none; }
@@ -282,11 +301,10 @@
 </head>
 <body>
 
-<div class="topbar">Free online class on reversing diabetes · Next class starts in <b id="topCountdown">--</b></div>
-
 <header>
   <div class="wrap">
     <a href="https://wildwoodhealth.org/"><img src="assets/wildwood-logo.png" alt="Wildwood Health Institute" width="196" height="86"></a>
+    <p class="hb"><span class="hb-intro">Free online class on reversing diabetes ·</span><span class="hb-long">Next class starts in</span><span class="hb-short">Starts in</span> <b id="topCountdown">--</b></p>
     <a href="#register" class="btn small">Save my spot</a>
   </div>
 </header>
@@ -295,8 +313,8 @@
 <section class="hero">
   <div class="wrap">
     <div class="intro">
-      <p class="kicker">For people with Pre-Diabetes or Type 2 Diabetes — watch this before you settle for more medication.</p>
-      <h1>Discover a revolutionary approach that could eliminate your dependence on diabetes medication and insulin.</h1>
+      <p class="kicker">For people with Pre-Diabetes or Type 2 Diabetes: watch this before you settle for more medication.</p>
+      <h1>Discover a 3-step approach that could eliminate your dependence on diabetes medication and insulin.</h1>
       <p class="lead">Daniel, a registered nurse, had diabetes for over 30 years and was taking 12 medications a day. At Wildwood, he came off insulin.</p>
     </div>
 
@@ -393,13 +411,15 @@
       <img src="assets/photos/lentil-loaf.webp" width="1200" height="630" loading="lazy" alt="Slices of lentil loaf beside a fresh green salad">
     </figure>
     <div class="split-text">
-    <h2>What we'll cover</h2>
+    <h2>What you'll learn in the webinar</h2>
+    <p class="cover-intro">In this free live webinar, Dr. Greg Steinke shares the 3-step approach used in Wildwood's physician-supervised program. He'll cover:</p>
     <ol class="cover">
-      <li><b>Why your blood sugar keeps climbing</b>, even when you take your medication and try to eat less sugar.</li>
-      <li><b>What to eat, and what to cut out</b>, to bring your A1C down. We'll keep it simple and affordable.</li>
-      <li><b>How walking, water and sleep</b> help your body respond to insulin again.</li>
-      <li><b>How to work with your doctor</b> as your numbers improve, so your medication can be adjusted safely.</li>
+      <li><b>Why blood sugar keeps rising</b> Even when you're trying hard, and the role insulin resistance plays.</li>
+      <li><b>What may be behind burning or tingling feet</b> How blood sugar and circulation can affect your nerves.</li>
+      <li><b>The 3 steps, explained</b> What they are, how they fit together, and how to start them at home.</li>
+      <li><b>Working with your doctor</b> How this approach fits alongside your medical care.</li>
     </ol>
+    <p class="cover-note">This approach goes alongside your medical care, not in place of it. Medication changes should always be made under medical supervision.</p>
     <a href="#register" class="btn cover-cta">Save my spot</a>
     </div>
   </div>
@@ -407,13 +427,18 @@
 
 <!-- Diabetes testimonies, embedded from Wildwood's YouTube channels -->
 <section class="stories">
-  <div class="wrap">
+  <div class="wrap stories-head">
     <div class="head">
       <h2>Guests who came to Wildwood with diabetes</h2>
-      <p>Click any video to watch.</p>
+      <p>Swipe for more stories. Tap one to watch.</p>
     </div>
-    <div class="v-grid" id="videoGrid"></div>
+    <div class="v-arrows">
+      <button class="v-arrow" data-dir="-1" aria-label="Previous story"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="v-arrow" data-dir="1" aria-label="Next story"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </div>
+  <div class="v-track" id="videoGrid" role="list" aria-label="Guest stories"></div>
+  <div class="v-dots" id="videoDots" aria-hidden="true"></div>
 </section>
 
 <section class="who">
@@ -471,7 +496,6 @@
     <details><summary>What if I can't make the live class?</summary><p>Sign up anyway. We'll email everyone the recording afterwards.</p></details>
     <details><summary>Should I stop taking my medication?</summary><p>No. Please don't change any medication without talking to your doctor. As your blood sugar improves, your doctor can adjust your dose. We'll talk about how to bring this up with them.</p></details>
     <details><summary>I have type 1 diabetes. Is this for me?</summary><p>Type 1 can't be reversed, but the same habits can still help with blood sugar control and overall health. You're welcome to join.</p></details>
-    <details><summary>Do I need to be a Seventh-day Adventist?</summary><p>No. Everyone is welcome.</p></details>
     <details><summary>What happens after the class?</summary><p>If you want more help, we'll tell you about our programs at the center and online. There's no obligation.</p></details>
     </div>
   </div>
@@ -527,9 +551,9 @@ const CONFIG = {
 // Diabetes testimonies from Wildwood's YouTube channels.
 // To swap one, paste the 11-character ID from its YouTube link (watch?v=XXXXXXXXXXX).
 const VIDEOS = [
-  { id: 'EMo9XgYyGI0', title: 'Rodney lowered his blood sugar naturally' },
-  { id: 'FLqFzCYqCcg', title: 'Sean asks: is reversing type 2 diabetes real?' },
-  { id: 'u-9nB9RZeSg', title: '"My A1C and diabetes kept getting worse"' }
+  { id: 'EMo9XgYyGI0', title: 'Rodney lowered his blood sugar naturally', tag: 'Type 2 diabetes', length: '1:36' },
+  { id: 'FLqFzCYqCcg', title: 'Sean asks: is reversing type 2 diabetes real?', tag: 'Type 2 diabetes', length: '17:52' },
+  { id: 'u-9nB9RZeSg', title: '"My A1C and diabetes kept getting worse"', tag: 'A1C', length: '2:32' }
 ];
 
 /* ============ Class date + countdowns ============ */
@@ -574,12 +598,13 @@ addEventListener('scroll', onScroll, { passive: true });
 new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; onScroll(); }).observe(formCard);
 
 // "Save my spot" links scroll to the form and put the cursor in the first field
-document.querySelectorAll('a[href="#register"]').forEach(a => a.addEventListener('click', e => {
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href="#register"]')) return;
   e.preventDefault();
   closeExit(false);
   formCard.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
   setTimeout(() => { const f = formCard.querySelector('.step.active input'); f && f.focus({ preventScroll: true }); }, 600);
-}));
+});
 
 function reduceMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
@@ -654,7 +679,6 @@ function showDone(name) {
 /* ============ Videos: play on the page, one at a time ============ */
 const embed = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
   allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title.replace(/"/g, '&quot;')}"></iframe>`;
-const playIcon = n => `<span class="play-btn"><svg width="${n}" height="${n}" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`;
 
 // hero tour video
 const tour = document.getElementById('tour');
@@ -662,56 +686,77 @@ const tourThumb = tour.innerHTML;
 function stopTour() { if (tour.classList.contains('playing')) { tour.classList.remove('playing'); tour.innerHTML = tourThumb; } }
 tour.addEventListener('click', () => {
   if (tour.classList.contains('playing')) return;
-  if (storyPlaying) renderStories(false);
+  stopStory();
   tour.classList.add('playing');
   tour.innerHTML = embed(CONFIG.tourVideoId, 'Daniel\'s story: off insulin after 30 years');
 });
 
-// testimonies: the big spot is the player; clicking a smaller video moves it into the big spot
-const grid = document.getElementById('videoGrid');
-let current = 0, storyPlaying = false;
-function renderStories(play) {
-  if (play) stopTour();
-  storyPlaying = play;
-  const cards = [];
-  const v = VIDEOS[current];
-  if (play) {
-    const big = document.createElement('div');
-    big.className = 'v-card featured playing';
-    big.innerHTML = embed(v.id, v.title);
-    cards.push(big);
-  } else {
-    const big = document.createElement('button');
-    big.className = 'v-card featured';
-    big.setAttribute('aria-label', 'Play video: ' + v.title);
-    big.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'">${playIcon(28)}<span class="cap">${v.title}</span>`;
-    big.addEventListener('click', () => renderStories(true));
-    cards.push(big);
-  }
-  // up to three videos sit beside the big one; any extras go in a row underneath
-  const sides = Math.min(3, VIDEOS.length - 1);
-  cards[0].style.setProperty('--rows', sides);
-  let n = 0;
-  VIDEOS.forEach((s, i) => {
-    if (i === current) return;
-    const b = document.createElement('button');
-    b.className = 'v-card' + (n++ < sides ? ' side' : '');
-    b.setAttribute('aria-label', 'Play video: ' + s.title);
-    const img = `<img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="" loading="lazy">`;
-    b.innerHTML = b.classList.contains('side')
-      ? `<span class="thumb">${img}${playIcon(16)}</span><span class="cap">${s.title}</span>`
-      : `${img}${playIcon(20)}<span class="cap">${s.title}</span>`;
-    b.addEventListener('click', () => {
-      current = i;
-      renderStories(true);
-      const top = grid.getBoundingClientRect().top;
-      if (top < 80) scrollTo({ top: top + scrollY - 90, behavior: reduceMotion() ? 'auto' : 'smooth' });
-    });
-    cards.push(b);
-  });
-  grid.replaceChildren(...cards);
+// testimonies: a swipeable row; tapping a card plays it in place, one video at a time
+const track = document.getElementById('videoGrid');
+const dots = document.getElementById('videoDots');
+const triangle = (n, color) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="${color}"/></svg>`;
+let playingStory = null; // { thumb, player }
+
+function playStory(thumb, v) {
+  stopTour();
+  stopStory();
+  const player = document.createElement('div');
+  player.className = 'v-player playing';
+  player.innerHTML = embed(v.id, v.title);
+  thumb.replaceWith(player);
+  playingStory = { thumb, player };
+  storyWatch.observe(player);
 }
-renderStories(false);
+function stopStory() {
+  if (!playingStory) return;
+  storyWatch.unobserve(playingStory.player);
+  playingStory.player.replaceWith(playingStory.thumb);
+  playingStory = null;
+}
+// stop a video once it's swiped (or scrolled) mostly out of view
+const storyWatch = new IntersectionObserver(entries => entries.forEach(e => {
+  if (playingStory && e.target === playingStory.player && e.intersectionRatio < 0.3) stopStory();
+}), { threshold: [0, 0.3] });
+
+VIDEOS.forEach(v => {
+  const slide = document.createElement('div');
+  slide.className = 'v-slide';
+  slide.setAttribute('role', 'listitem');
+  const thumb = document.createElement('button');
+  thumb.className = 'v-player';
+  thumb.setAttribute('aria-label', 'Play video: ' + v.title);
+  thumb.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><span class="v-play">${triangle(26, '#146647')}</span><span class="v-dur">${v.length}</span>`;
+  thumb.addEventListener('click', () => playStory(thumb, v));
+  const meta = document.createElement('div');
+  meta.className = 'v-meta';
+  meta.innerHTML = `<span class="v-tag">${v.tag} · ${v.length}</span><h3>${v.title}</h3>`;
+  slide.append(thumb, meta);
+  track.append(slide);
+});
+
+// arrows and dots
+const slides = [...track.children];
+dots.innerHTML = slides.map(() => '<span></span>').join('');
+const arrows = document.querySelectorAll('.v-arrow');
+function step() { return slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+function updateCarousel() {
+  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  const i = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step());
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+  arrows[0].disabled = track.scrollLeft <= 2;
+  arrows[1].disabled = atEnd;
+}
+arrows.forEach(a => a.addEventListener('click', () => {
+  track.scrollBy({ left: +a.dataset.dir * step(), behavior: reduceMotion() ? 'auto' : 'smooth' });
+}));
+let carouselTick = false;
+track.addEventListener('scroll', () => {
+  if (carouselTick) return;
+  carouselTick = true;
+  requestAnimationFrame(() => { updateCarousel(); carouselTick = false; });
+}, { passive: true });
+addEventListener('resize', updateCarousel);
+updateCarousel();
 
 /* ============ "Before you go" popup (desktop, once per visit) ============ */
 const exitModal = document.getElementById('exitModal');
