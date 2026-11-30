@@ -18,7 +18,6 @@
     --green: #146647;
     --green-dark: #013f27;
     --mint: #5abb93;
-    --leaf: #32a374;
     --gold: #fdb92a;
     --ink: #282828;
     --muted: #5b6460;
@@ -184,17 +183,6 @@
   .stay .wide:first-child img { object-position: 50% 30%; }
   .stay p { color: var(--muted); }
 
-  /* travel times: each bar's length matches the trip */
-  .travel { padding-top: 24px; }
-  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .travel-grid > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-  .drive { display: grid; gap: 20px; margin-top: 24px; }
-  .drive > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
-  .drive > div::after { content: ''; width: var(--t); height: 12px; margin-top: 6px; background: var(--leaf); border-radius: 0 6px 6px 0; }
-  .drive > div::before { content: ''; order: 1; flex-basis: 100%; }
-  .drive > div::after { order: 2; }
-  .drive dt { font-weight: 700; color: var(--green-dark); }
-
   .nowrap { white-space: nowrap; }
   summary { min-height: 48px; }
   .v-meta h3 { line-height: 1.35; }
@@ -208,7 +196,6 @@
   @media (max-width: 900px) {
     .hero-text { padding: 44px 32px 110px 20px; }
     .stay { grid-template-columns: 1fr 1fr; }
-    .travel-grid { gap: 32px; }
     .faq-grid { grid-template-columns: 1fr; gap: 32px; }
     .about-row { grid-template-columns: 1fr; gap: 24px; margin-top: -64px; padding: 0 20px; }
     .provider { max-width: 340px; }
@@ -238,7 +225,6 @@
     .stay img { height: 160px; margin-bottom: 10px; }
     .stay .wide img { height: 220px; }
     .stay h3 { font-size: 18px; }
-    .travel-grid { grid-template-columns: 1fr; }
     .campus img { height: 200px; }
     .v-slide { flex-basis: 84vw; }
     .v-arrows { display: none; }
@@ -359,21 +345,6 @@
   </div>
 </section>
 
-<section class="travel">
-  <div class="wrap travel-grid">
-    <img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_2-1536x864.jpg" width="1536" height="864" loading="lazy" alt="The stone Wildwood Lifestyle Center sign at the entrance">
-    <div>
-      <h2>Getting to Wildwood</h2>
-      <p>We're in Wildwood, Georgia. These are the approximate travel times from each airport.</p>
-      <dl class="drive">
-        <div style="--t:20%"><dt>Chattanooga (CHA)</dt><dd>30 minutes</dd></div>
-        <div style="--t:80%"><dt>Atlanta (ATL)</dt><dd>2 hours</dd></div>
-        <div style="--t:100%"><dt>Nashville (BNA)</dt><dd>2½ hours</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
 <section class="faq">
   <div class="wrap faq-grid">
     <div class="faq-side">
@@ -382,7 +353,7 @@
       <img src="assets/photos/group.webp" width="410" height="250" loading="lazy" alt="Five smiling women of different ages standing arm in arm">
     </div>
     <div class="faq-list">
-      <details><summary>What does the stay cost?</summary><p>The 11-day program is $4,500 per person. A family companion sharing your room is $2,200. Supplements, special tests and some other services may cost extra. Guest Services can tell you more.</p></details>
+      <details><summary>What does the stay cost?</summary><p>The 11-day Disease Reversal Program is $4,500 per person. A family companion sharing your room is $2,200. Supplements, special tests and some other services may cost extra. Guest Services can tell you more.</p></details>
       <details><summary>Do you take insurance?</summary><p>No. This is a private-pay program, and guests agree not to ask their insurance to reimburse the program fee. Payment plans are available through Cherry.</p></details>
       <details><summary>When can I come?</summary><p>Groups usually arrive every other Sunday. <a href="https://wildwoodhealth.com/calendar/" target="_blank" rel="noopener">See Wildwood's program dates</a>. Some dates don't have an 11-day stay, so please check the date you want with us.</p></details>
       <details><summary>Can someone come with me?</summary><p>Yes. One family companion can share your room. Their stay covers classes, room and meals, but not treatment.</p></details>
