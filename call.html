@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book a Call About an 11-Day Stay | Wildwood Lifestyle Center</title>
-<meta name="description" content="Book a 30-minute phone call with Wildwood Lifestyle Center about the 11-day Disease Reversal Program.">
+<title>Book a Call About an 11-Day or 25-Day Stay | Wildwood Lifestyle Center</title>
+<meta name="description" content="Book a 30-minute phone call with Wildwood Lifestyle Center about the 11-day and 25-day Disease Reversal Programs.">
 <!-- Remove this line when Wildwood has approved the page -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#146647">
 <link rel="icon" href="assets/wildwood-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
   /* Wildwood brand colors (from wildwoodhealth.org) */
   :root {
@@ -20,134 +20,74 @@
     --mint: #5abb93;
     --gold: #fdb92a;
     --ink: #282828;
-    --muted: #5b6460;
+    --muted: #4f5a55;
     --line: #dfe7e2;
     --tint: #f3f8f5;
-    --head: 'Libre Baskerville', Georgia, serif;
-    --body: 'Source Sans 3', sans-serif;
-    --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --leaf: #dcefe4;
+    --curve: 56px;
+    --head: 'Marcellus', Georgia, serif;
+    --head-weight: 400; /* Marcellus only comes in this weight, so headings are sized up to stay easy to read */
+    --body: 'Hanken Grotesk', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font: 18px/1.65 var(--body); color: var(--ink); background: #fff; }
+  body { font: 18px/1.6 var(--body); color: var(--ink); background: #fff; }
   img { max-width: 100%; display: block; }
   a { color: var(--green); text-underline-offset: 3px; }
+  ul, ol { list-style: none; }
   ::selection { background: #cfe8da; color: var(--green-dark); }
-  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-  .final :focus-visible, footer :focus-visible { outline-color: #fff; }
-  h1, h2, h3 { font-family: var(--head); line-height: 1.25; color: var(--green-dark); }
-  h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 18px; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: var(--head-weight); line-height: 1.25; color: var(--green-dark); text-wrap: balance; }
+  h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.16; }
+  h2 { font-size: clamp(30px, 3.5vw, 42px); margin-bottom: 14px; }
+  h3 { font-size: 24px; }
   .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
-  section { padding: 64px 0; }
-  figure { margin: 0; }
+  .center { text-align: center; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 62ch; }
+  .center .lead { margin-inline: auto; }
+  .nowrap { white-space: nowrap; }
+  section { padding: 80px 0; }
+
+  /* a curved section slides up over the one before it, which leaves room for the curve */
+  .curve { position: relative; margin-top: calc(var(--curve) * -1); border-radius: var(--curve) var(--curve) 0 0; }
+  .before-curve { padding-bottom: calc(80px + var(--curve)); }
 
   /* buttons */
   .btn {
-    display: inline-block; background: var(--green); color: #fff; border: 0; border-radius: 6px;
-    font: 700 17px var(--body); padding: 15px 28px; cursor: pointer; text-decoration: none; text-align: center;
-    transition: background .15s;
+    display: inline-block; background: var(--green); color: #fff; border-radius: 99px;
+    font: 700 18px/1.3 var(--body); padding: 16px 32px; text-decoration: none; text-align: center; transition: background .15s;
   }
   .btn:hover { background: var(--green-dark); }
-
-  h1 { font-size: clamp(28px, 3.6vw, 42px); }
-  /* story / text sections */
-  /* guest stories: dark band with a swipeable row of videos */
-  .stories { background: var(--green-dark); color: #e7f1ec; --edge: max(20px, calc((100vw - 1100px) / 2)); }
-  .stories h2 { color: #fff; }
-  .stories-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-  .stories .head { max-width: 720px; }
-  .stories .head h2 { margin-bottom: 10px; }
-  .stories .head p { color: #b9d3c5; }
-  .stories :focus-visible { outline-color: var(--gold); }
-  .v-arrows { display: flex; gap: 10px; flex: none; }
-  .v-arrow {
-    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: background .2s, opacity .2s;
-  }
-  .v-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .18); }
-  .v-arrow:disabled { opacity: .3; cursor: default; }
-  .v-track {
-    display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    padding: 4px var(--edge) 12px; scroll-padding-inline: var(--edge); scrollbar-width: none;
-  }
-  .v-track::-webkit-scrollbar { display: none; }
-  .v-slide { flex: 0 0 min(460px, 42vw); scroll-snap-align: start; }
-  .v-player {
-    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
-    border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .8);
-  }
-  .v-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
-  .v-player:hover img { transform: scale(1.04); }
-  .v-play {
-    position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
-    background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .2s;
-  }
-  .v-play svg { margin-left: 3px; }
-  .v-player:hover .v-play { transform: scale(1.07); }
-  .v-player.playing { cursor: default; }
-  .v-player.playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .v-dur {
-    position: absolute; z-index: 1; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 4px;
-    background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
-  }
-  .v-meta { padding: 14px 2px 0; }
-  .v-tag { font-size: 14px; font-weight: 700; color: var(--mint); }
-  .v-meta h3 { color: #fff; font-size: 20px; margin-top: 4px; }
-  .v-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
-  .v-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); transition: width .25s, background .25s; }
-  .v-dots span.on { width: 24px; background: var(--mint); }
-
-  /* about */
-  .about { padding-top: 32px; }
-  .campus img { height: 320px; object-fit: cover; }
-  .about-row { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; margin-top: -96px; padding-left: 32px; position: relative; }
-  .provider img { aspect-ratio: 410 / 250; object-fit: cover; border: 6px solid #fff; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
-  .about-text { padding-top: 120px; }
-  .about p { margin-bottom: 14px; max-width: 62ch; }
-
-  /* faq */
-  .faq { background: var(--tint); }
-  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
-  .faq-side { position: sticky; top: 110px; }
-  .faq-side p { color: var(--muted); margin-bottom: 22px; }
-  .faq-side a { font-weight: 700; white-space: nowrap; }
-  .faq-side img { aspect-ratio: 410 / 250; object-fit: cover; max-width: 410px; }
-  .faq-list { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 18px; color: var(--green-dark); }
-  details p { padding: 0 0 18px; color: var(--muted); }
-
-  /* final */
-  .final { background: var(--green); color: #fff; text-align: center; }
-  .final h2 { color: #fff; }
-  .final p { color: #d8ece2; margin-bottom: 22px; }
-  .final .btn { background: #fff; color: var(--green-dark); }
-  .final .btn:hover { background: var(--tint); }
-
-  footer { background: var(--green-dark); color: #b5cfc2; padding: 30px 0; font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  footer a { color: #fff; }
-
+  .btn.gold { background: var(--gold); color: var(--green-dark); }
+  .btn.gold:hover { background: #ffca57; }
+  .btn.small { padding: 11px 20px; font-size: 16px; }
 
   /* header */
   header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
   header img { height: 54px; width: auto; }
-  .btn.small { padding: 11px 18px; font-size: 16px; }
   .skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: #fff; padding: 12px 16px; border-radius: 6px; }
   .skip:focus { top: 12px; }
 
-  /* introduction and calendar */
-  .btn.gold { background: var(--gold); color: var(--green-dark); }
-  .btn.gold:hover { background: #ffca57; }
-  .hero { background: var(--tint); padding: 0 0 64px; }
-  .hero-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--green-dark); min-height: 500px; }
-  .hero-text { align-self: center; justify-self: end; width: min(570px, 100%); padding: 56px 48px 120px 20px; }
-  .hero-text h1 { color: #fff; font-size: clamp(32px, 4vw, 50px); line-height: 1.18; }
-  .hero-text p { color: #e1eee7; font-size: 20px; margin: 18px 0 26px; }
-  .hero-text :focus-visible { outline-color: #fff; }
-  .hero-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-  .booking { position: relative; margin-top: -72px; background: #fff; border-radius: 8px; padding: 30px 28px; scroll-margin-top: 92px; box-shadow: 0 24px 50px -30px rgba(1, 63, 39, .55); }
+  /* introduction: wide photo with the key facts over its corner */
+  .hero { background: linear-gradient(var(--tint), var(--leaf)); padding: 28px 0 136px; }
+  .hero h1 { max-width: 22ch; margin-bottom: 22px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 410px; column-gap: 48px; }
+  .hero-photo { grid-area: 1 / 1 / 2 / 3; width: 100%; height: 310px; object-fit: cover; object-position: 50% 60%; border-radius: 28px; }
+  .hero-text { grid-area: 2 / 1; padding-top: 24px; }
+  .hero-text p { font-size: 20px; margin-bottom: 22px; }
+  .facts {
+    grid-area: 2 / 2; margin: -100px 28px 0 0; background: #fff; border-radius: 22px; padding: 24px;
+    display: grid; gap: 16px; align-self: start; box-shadow: 0 24px 50px -28px rgba(1, 63, 39, .6);
+  }
+  .facts li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; line-height: 1.35; }
+  .facts strong { display: block; color: var(--green-dark); }
+  .facts span { color: var(--muted); font-size: 17px; }
+  .fact-icon { width: 48px; height: 48px; padding: 10px; border-radius: 14px; background: var(--leaf); }
+  .fact-icon, .step-icon svg { fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* calendar */
+  .booking { background: #fff; border-radius: 28px; padding: 36px 32px; scroll-margin-top: 92px; margin-top: 32px; box-shadow: 0 24px 60px -36px rgba(1, 63, 39, .6); }
   .booking > p { max-width: 72ch; }
   .booking h2 { margin-bottom: 8px; }
   /* GoHighLevel's script hides the calendar and moves it off screen until it's ready. These keep it in place. */
@@ -161,78 +101,191 @@
   .booking-help { font-size: 17px; color: var(--muted); }
   .booking-help a { font-weight: 700; }
 
-  .campus img, .provider img, .faq-side img { width: 100%; height: auto; border-radius: 8px; }
-  .campus img { height: 320px; object-fit: cover; }
-  .provider img, .faq-side img { aspect-ratio: 410 / 250; object-fit: cover; }
+  /* photo mosaic of the stay */
+  .included { background: #fff; }
+  .stay { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 290px; gap: 18px; margin-top: 34px; }
+  .stay li { position: relative; overflow: hidden; border-radius: 22px; background: var(--green-dark); display: flex; align-items: flex-end; }
+  .stay .wide { grid-column: span 2; }
+  .stay img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stay .wide:first-child img { object-position: 50% 30%; }
+  .stay li:nth-child(5) img { object-position: 22% 50%; }
+  .stay div { position: relative; width: 100%; padding: 84px 20px 18px; color: #fff; line-height: 1.35; background: linear-gradient(transparent, rgba(1, 45, 28, .86) 52%, rgba(1, 45, 28, .95)); }
+  .stay h3 { color: #fff; font-size: 22px; margin-bottom: 4px; }
+
+  /* the two lengths of stay */
+  .programs { padding-top: 16px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 900px; margin: 36px auto 26px; }
+  .plan { background: var(--green-dark); color: #e1eee7; border-radius: 28px; padding: 34px 30px 30px; text-align: center; display: flex; flex-direction: column; }
+  .plan h3 { color: #fff; font-size: 25px; }
+  .plan h3 b { display: block; font-weight: inherit; font-size: 42px; color: var(--gold); margin-bottom: 4px; }
+  .plan-price { margin: 22px 0; padding: 20px 16px; border-radius: 20px; background: rgba(255, 255, 255, .09); }
+  .plan-price strong { display: block; font: var(--head-weight) 60px/1.15 var(--head); color: #fff; }
+  .plan p { margin-bottom: 24px; }
+  .plan p strong { color: #fff; }
+  .plan .btn { margin-top: auto; }
+  .plan :focus-visible { outline-color: #fff; }
+  .plan-note { color: var(--muted); max-width: 66ch; margin-inline: auto; }
 
   /* call steps: one line joins the three, because they happen in order */
-  .steps { padding-bottom: 48px; }
-  .steps h2, .included h2 { margin-bottom: 30px; }
-  .call-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
-  .call-steps li { position: relative; }
-  .call-steps li:not(:last-child)::after { content: ''; position: absolute; top: 39px; left: 80px; right: -36px; border-top: 3px solid var(--gold); }
-  .step-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--green); margin-bottom: 18px; }
-  .step-icon svg { width: 42px; height: 42px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .call-steps h3, .stay h3 { font-size: 20px; margin-bottom: 4px; }
+  .steps { background: var(--leaf); }
+  .call-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 76px 0 40px; }
+  .call-steps li { position: relative; background: #fff; border-radius: 22px; padding: 58px 26px 28px; text-align: center; }
+  .call-steps p { text-wrap: balance; }
+  .call-steps li + li::before { content: ''; position: absolute; top: -2px; right: calc(50% + 40px); width: calc(100% + 28px - 80px); border-top: 4px solid var(--gold); }
+  .step-icon { position: absolute; z-index: 1; top: -40px; left: 50%; margin-left: -40px; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--green); }
+  .step-icon svg { width: 42px; height: 42px; stroke: #fff; stroke-width: 2.6; }
+  .call-steps h3 { margin-bottom: 8px; }
 
-  /* photo tour of the stay */
-  .included { padding-top: 32px; }
-  .stay { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
-  .stay .wide { grid-column: span 2; }
-  .stay img { width: 100%; height: 280px; object-fit: cover; margin-bottom: 14px; }
-  .stay .wide:first-child img { object-position: 50% 30%; }
-  .stay p { color: var(--muted); }
+  /* guest stories: dark band with a swipeable row of videos */
+  .stories { background: var(--green-dark); color: #e7f1ec; --edge: max(20px, calc((100vw - 1100px) / 2)); }
+  .stories h2 { color: #fff; margin-bottom: 10px; }
+  .stories-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .stories .head { max-width: 720px; }
+  .stories .head p { color: #c9dfd3; }
+  .stories :focus-visible { outline-color: var(--gold); }
+  .v-arrows { display: flex; gap: 10px; flex: none; }
+  .v-arrow {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: background .2s, opacity .2s;
+  }
+  .v-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .18); }
+  .v-arrow:disabled { opacity: .3; cursor: default; }
+  .v-track {
+    display: flex; gap: 22px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 4px var(--edge) 12px; scroll-padding-inline: var(--edge); scrollbar-width: none;
+  }
+  .v-track::-webkit-scrollbar { display: none; }
+  .v-slide { flex: 0 0 min(480px, 44vw); scroll-snap-align: start; background: #fff; border-radius: 22px; padding: 14px; }
+  .v-player {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
+    border-radius: 14px; overflow: hidden; background: #000;
+  }
+  .v-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .v-play {
+    position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%;
+    background: var(--gold); display: grid; place-items: center; transition: transform .2s;
+  }
+  .v-play svg { margin-left: 3px; }
+  .v-player:hover .v-play { transform: scale(1.07); }
+  .v-player.playing { cursor: default; }
+  .v-player.playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .v-dur {
+    position: absolute; z-index: 1; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 6px;
+    background: rgba(0, 0, 0, .8); color: #fff; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .v-meta { padding: 16px 8px 8px; }
+  .v-tag { font-size: 16px; font-weight: 700; color: var(--green); }
+  .v-meta h3 { margin-top: 4px; line-height: 1.35; }
+  .v-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .v-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); transition: width .25s, background .25s; }
+  .v-dots span.on { width: 24px; background: var(--gold); }
 
-  .nowrap { white-space: nowrap; }
-  summary { min-height: 48px; }
-  .v-meta h3 { line-height: 1.35; }
-  footer { font-size: 16px; }
+  /* about: aerial photo with the entrance sign over its corner */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .about-photos { position: relative; padding: 0 36px 70px 0; }
+  .about-photos img { object-fit: cover; border-radius: 28px; }
+  .about-photos .campus { width: 100%; height: 360px; }
+  .about-photos .sign { position: absolute; right: 0; bottom: 0; width: 58%; height: 190px; border: 8px solid #fff; }
+  .about-text p { margin-bottom: 16px; }
+  .about-text .welcome { background: #fff1d0; border-radius: 18px; padding: 20px 24px; margin: 24px 0 0; font: var(--head-weight) 22px/1.45 var(--head); text-wrap: balance; color: var(--green-dark); }
+
+  /* questions */
+  .faq { background: var(--leaf); }
+  .faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 56px; align-items: start; }
+  .faq-side { position: sticky; top: 110px; }
+  .faq-side p { margin-bottom: 22px; }
+  .faq-side a { font-weight: 700; }
+  .faq-side img { width: 100%; height: auto; border-radius: 22px; }
+  .faq-list { display: grid; gap: 12px; }
+  details { background: #fff; border-radius: 18px; padding: 0 22px; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 19px; line-height: 1.35; color: var(--green-dark); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; flex: none; width: 34px; height: 34px; border-radius: 50%; background:
+      linear-gradient(var(--green), var(--green)) center / 14px 2.5px no-repeat,
+      linear-gradient(var(--green), var(--green)) center / 2.5px 14px no-repeat, var(--leaf);
+  }
+  details[open] summary::after { background: linear-gradient(var(--green), var(--green)) center / 14px 2.5px no-repeat, var(--leaf); }
+  details p { padding-bottom: 20px; }
+  .prices { display: grid; gap: 12px; padding-bottom: 14px; }
+  .prices strong { color: var(--green-dark); }
+
+  /* last section: the lake, darkened so the words stay easy to read */
+  .final { position: relative; isolation: isolate; background: var(--green-dark); color: #fff; text-align: center; padding: 112px 0; }
+  .final > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(1, 45, 28, .66); }
+  .final h2 { color: #fff; }
+  .final p { font-size: 20px; margin-bottom: 26px; }
+  .final .call { margin: 26px 0 0; }
+  .final .call a { display: block; width: fit-content; margin: 4px auto 0; font: 700 32px/1.3 var(--body); color: #fff; }
+  .final :focus-visible, footer :focus-visible { outline-color: #fff; }
+
+  footer { background: var(--green-dark); color: #c9dfd3; padding: 34px 0; font-size: 16px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer .wrap > :last-child { max-width: 460px; }
+  footer a { color: #fff; }
 
   .mobile-cta { display: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn, .mobile-cta, .v-player img, .v-play, .v-dots span { transition: none; }
+    .btn, .mobile-cta, .v-play, .v-arrow, .v-dots span { transition: none; }
   }
   @media (max-width: 900px) {
-    .hero-text { padding: 44px 32px 110px 20px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { grid-area: auto; height: 320px; }
+    .hero-text { grid-area: auto; }
+    .facts { grid-area: auto; grid-template-columns: 1fr 1fr; margin: 28px 0 0; }
     .stay { grid-template-columns: 1fr 1fr; }
-    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
-    .about-row { grid-template-columns: 1fr; gap: 24px; margin-top: -64px; padding: 0 20px; }
-    .provider { max-width: 340px; }
-    .about-text { padding-top: 0; }
+    .plans { gap: 18px; }
+    .plan { padding-inline: 20px; }
+    .call-steps { gap: 18px; }
+    .call-steps li { padding-inline: 16px; }
+    .call-steps li + li::before { width: calc(100% + 18px - 80px); }
+    .about-grid, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
     .faq-side { position: static; }
-    .faq-side img { max-width: 100%; }
+    .faq-side img { height: 280px; object-fit: cover; }
     .v-slide { flex-basis: 72vw; }
   }
   @media (max-width: 600px) {
-    section { padding: 48px 0; }
-    .hero { padding: 0 0 40px; }
-    .hero-band { grid-template-columns: 1fr; min-height: 0; }
-    .hero-photo { order: -1; height: 170px; }
-    .hero-text { justify-self: stretch; width: auto; padding: 26px 20px 76px; }
-    .hero-text p { font-size: 18px; margin: 12px 0 20px; }
+    :root { --curve: 36px; }
+    section { padding: 56px 0; }
+    .before-curve { padding-bottom: calc(56px + var(--curve)); }
     header .wrap { height: 64px; }
     header img { height: 44px; }
-    .booking { margin: -48px -12px 0; padding: 24px 8px; scroll-margin-top: 76px; }
+    .hero { padding: 24px 0 92px; }
+    .hero h1 { margin-bottom: 18px; }
+    /* the calendar comes before the facts card on phones */
+    .hero .wrap { display: flex; flex-direction: column; }
+    .hero-grid { display: contents; }
+    .booking { order: 1; }
+    .facts { order: 2; }
+    .hero-photo { height: 190px; border-radius: 22px; }
+    .hero-text { padding-top: 20px; }
+    .hero-text p { font-size: 19px; margin-bottom: 18px; }
+    .facts { grid-template-columns: 1fr; gap: 14px; padding: 20px; margin-top: 24px; }
+    .booking { margin: 28px -12px 0; padding: 26px 8px; border-radius: 22px; scroll-margin-top: 76px; }
     .booking > h2, .booking > p { padding-inline: 12px; }
     .booking-frame { height: 1080px; }
-    .call-steps { grid-template-columns: 1fr; gap: 28px; }
-    .call-steps li { padding-left: 84px; min-height: 64px; }
-    .step-icon { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
-    .step-icon svg { width: 34px; height: 34px; }
-    .call-steps li:not(:last-child)::after { top: 64px; bottom: -28px; left: 30px; right: auto; border-top: 0; border-left: 3px solid var(--gold); }
-    .stay { gap: 26px 14px; }
-    .stay img { height: 160px; margin-bottom: 10px; }
-    .stay .wide img { height: 220px; }
-    .stay h3 { font-size: 18px; }
-    .campus img { height: 200px; }
-    .v-slide { flex-basis: 84vw; }
+    .stay { grid-auto-rows: 290px; gap: 12px; }
+    .stay li:not(.wide) img { height: 70%; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+    .stay li { border-radius: 18px; }
+    .stay div { padding: 40px 14px 14px; font-size: 17px; }
+    .stay h3 { font-size: 21px; }
+    .programs { padding-top: 0; }
+    .plans, .call-steps { grid-template-columns: 1fr; }
+    .call-steps { gap: 66px; margin-top: 64px; }
+    .call-steps li + li::before { top: -66px; right: auto; left: 50%; width: 0; height: 26px; margin-left: -2px; border-top: 0; border-left: 4px solid var(--gold); }
+    .v-slide { flex-basis: 86vw; }
     .v-arrows { display: none; }
-    .v-meta h3 { font-size: 18px; }
+    .about-photos { padding: 0 16px 56px 0; }
+    .about-photos .campus { height: 240px; }
+    .about-photos .sign { height: 130px; border-width: 6px; }
+    details { padding-inline: 18px; }
+    .final { padding: 84px 0; }
     .mobile-cta { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 55; visibility: hidden; transform: translateY(150%); transition: transform .25s, visibility .25s; }
     .mobile-cta.show { visibility: visible; transform: none; }
-    .mobile-cta .btn { width: 100%; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
-    footer { padding-bottom: 96px; }
+    .mobile-cta .btn { display: block; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+    footer { padding-bottom: 100px; }
   }
 </style>
 </head>
@@ -247,16 +300,22 @@
 </header>
 
 <main>
+<!-- Photos from wildwoodhealth.com/wp-content load from Wildwood's own website -->
 <section class="hero">
-  <div class="hero-band">
-    <div class="hero-text">
-      <h1>Talk with us about an <span class="nowrap">11-day</span> stay at Wildwood</h1>
-      <p>Book a 30-minute phone call with our team. We'll talk about your health, answer your questions, and help you see whether our Disease Reversal Program is a good fit.</p>
-      <a href="#calendar" class="btn gold">Choose a time</a>
-    </div>
-    <img class="hero-photo" src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_1-1536x864.jpg" width="1536" height="864" fetchpriority="high" alt="Tall trees and open lawn beside a path at Wildwood in autumn">
-  </div>
   <div class="wrap">
+    <h1>Talk with us about an <span class="nowrap">11-day</span> or <span class="nowrap">25-day</span> stay at Wildwood</h1>
+    <div class="hero-grid">
+      <img class="hero-photo" src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_1-1536x864.jpg" width="1536" height="864" fetchpriority="high" alt="Tall trees and open lawn beside a path at Wildwood in autumn">
+      <div class="hero-text">
+        <p>Book a 30-minute phone call with our team. We'll talk about your health, answer your questions, and help you see whether our Disease Reversal Program is a good fit.</p>
+        <a href="#calendar" class="btn">Choose a time</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><div><strong>11 or 25 days</strong><span>From $4,500 per person</span></div></li>
+        <li><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="12" r="2"/></svg><div><strong>Medical visits and lab work</strong><span>With a physician or nurse practitioner</span></div></li>
+        <li><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4"/></svg><div><strong>640 acres in Wildwood, Georgia</strong><span>With 25 miles of trails</span></div></li>
+      </ul>
+    </div>
     <div class="booking" id="calendar" tabindex="-1">
       <h2>Choose a time for your call</h2>
       <p>Pick a date and time, then answer a few questions about your health so we can prepare for your call. Scroll down in the form to see every question. We'll call the number you enter. Please check that the time zone shown is yours.</p>
@@ -267,8 +326,52 @@
   </div>
 </section>
 
-<section class="steps">
+<section class="included curve">
   <div class="wrap">
+    <div class="center">
+      <h2>What's included in your stay</h2>
+    </div>
+    <ul class="stay">
+      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/Sherman.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood provider in a white coat listening to a guest">
+        <div><h3>Visits with a physician or nurse practitioner</h3><p>Lab work at the start and end of your stay.</p></div></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/hydrtherapy.jpg" width="1280" height="1140" loading="lazy" alt="A guest resting under warm blankets with a cool towel on the forehead">
+        <div><h3>Hot and cold therapy</h3><p>Along with prescribed natural remedies.</p></div></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/cooking-left.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood cooking teacher pouring from a blender into a bowl">
+        <div><h3>Healthy cooking classes</h3><p>And health lectures.</p></div></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nutrition.jpg" width="1280" height="1140" loading="lazy" alt="A bowl of avocado, carrots, beans, corn and grains">
+        <div><h3>Plant-based meals</h3><p>Prepared by our chefs.</p></div></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_4-1536x864.jpg" width="1536" height="864" loading="lazy" alt="A wooden bench beside a leaf-covered trail in the woods">
+        <div><h3>25 miles of trails</h3><p>For simple exercise, like walking.</p></div></li>
+      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/LSC_Room2.jpg" width="1280" height="1140" loading="lazy" alt="A guest room with two made beds and a large window">
+        <div><h3>Your room</h3><p>On Wildwood's 640 acres.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="programs before-curve">
+  <div class="wrap center">
+    <h2>Two lengths of stay</h2>
+    <p class="lead">We can talk about which one may suit you on your call. You don't need to choose before you book.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3><b>11 days</b> Disease Reversal Program</h3>
+        <div class="plan-price"><strong>$4,500</strong> per person</div>
+        <p>A family companion sharing your room is <strong>$2,200</strong>.</p>
+        <a href="#calendar" class="btn gold">Choose a time</a>
+      </div>
+      <div class="plan">
+        <h3><b>25 days</b> Disease Reversal Program</h3>
+        <div class="plan-price"><strong>$8,500</strong> per person</div>
+        <p>A family companion sharing your room is <strong>$4,300</strong>.</p>
+        <a href="#calendar" class="btn gold">Choose a time</a>
+      </div>
+    </div>
+    <p class="plan-note">The button books your phone call, and you don't pay anything on this page. Lengths and prices can differ on some dates. Supplements, special tests and some other services may cost extra.</p>
+  </div>
+</section>
+
+<section class="steps curve before-curve">
+  <div class="wrap center">
     <h2>What happens on the call</h2>
     <ol class="call-steps">
       <li>
@@ -287,32 +390,12 @@
         <p>We'll say plainly whether we think the program is a good fit. If it isn't, we'll say so.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-<!-- Photos below load from Wildwood's own website (wildwoodhealth.com/disease-reversal/) -->
-<section class="included">
-  <div class="wrap">
-    <h2>What's included in the 11 days</h2>
-    <ul class="stay">
-      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/Sherman.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood provider in a white coat listening to a guest">
-        <h3>Visits with a physician or nurse practitioner</h3><p>Lab work at the start and end of your stay.</p></li>
-      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/hydrtherapy.jpg" width="1280" height="1140" loading="lazy" alt="A guest resting under warm blankets with a cool towel on the forehead">
-        <h3>Hot and cold therapy</h3><p>Along with prescribed natural remedies.</p></li>
-      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/cooking-left.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood cooking teacher pouring from a blender into a bowl">
-        <h3>Healthy cooking classes</h3><p>And health lectures.</p></li>
-      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nutrition.jpg" width="1280" height="1140" loading="lazy" alt="A bowl of avocado, carrots, beans, corn and grains">
-        <h3>Plant-based meals</h3><p>Prepared by our chefs.</p></li>
-      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_4-1536x864.jpg" width="1536" height="864" loading="lazy" alt="A wooden bench beside a leaf-covered trail in the woods">
-        <h3>25 miles of trails</h3><p>For simple exercise, like walking.</p></li>
-      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/LSC_Room2.jpg" width="1280" height="1140" loading="lazy" alt="A guest room with two made beds and a large window">
-        <h3>Your room</h3><p>On Wildwood's 640 acres.</p></li>
-    </ul>
+    <a href="#calendar" class="btn">Choose a time</a>
   </div>
 </section>
 
 <!-- Guest videos from Wildwood's YouTube channels (same list as index.html) -->
-<section class="stories">
+<section class="stories curve">
   <div class="wrap stories-head">
     <div class="head">
       <h2>Guests who came to Wildwood with diabetes</h2>
@@ -327,25 +410,21 @@
   <div class="v-dots" id="videoDots" aria-hidden="true"></div>
 </section>
 
-<section class="about">
-  <div class="wrap">
-    <figure class="campus">
-      <img src="assets/photos/campus.webp" width="1000" height="350" loading="lazy" alt="Aerial view of the Wildwood campus, with open fields surrounded by woods">
-    </figure>
-    <div class="about-row">
-      <figure class="provider">
-        <img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_3-1536x864.jpg" width="1536" height="864" loading="lazy" alt="A lake at Wildwood with wooded hills behind it">
-      </figure>
-      <div class="about-text">
-        <h2>About Wildwood</h2>
-        <p>Wildwood Lifestyle Center has worked with people who have chronic disease for over 80 years. Our clinic team uses plant-based nutrition, exercise, natural remedies and, when it's needed, conventional medicine.</p>
-        <p>We're a Christian ministry, and we care for the whole person. People of all faiths are welcome.</p>
-      </div>
+<section class="about before-curve">
+  <div class="wrap about-grid">
+    <div class="about-photos">
+      <img class="campus" src="assets/photos/campus.webp" width="1000" height="350" loading="lazy" alt="Aerial view of the Wildwood campus, with open fields surrounded by woods">
+      <img class="sign" src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_2-1536x864.jpg" width="1536" height="864" loading="lazy" alt="The stone Wildwood Lifestyle Center sign at the entrance">
+    </div>
+    <div class="about-text">
+      <h2>About Wildwood</h2>
+      <p>Wildwood Lifestyle Center has worked with people who have chronic disease for over 80 years. Our clinic team uses plant-based nutrition, exercise, natural remedies and, when it's needed, conventional medicine.</p>
+      <p class="welcome">We're a Christian ministry, and we care for the whole person. People of all faiths are welcome.</p>
     </div>
   </div>
 </section>
 
-<section class="faq">
+<section class="faq curve">
   <div class="wrap faq-grid">
     <div class="faq-side">
       <h2>Questions</h2>
@@ -353,9 +432,9 @@
       <img src="assets/photos/group.webp" width="410" height="250" loading="lazy" alt="Five smiling women of different ages standing arm in arm">
     </div>
     <div class="faq-list">
-      <details><summary>What does the stay cost?</summary><p>The 11-day Disease Reversal Program is $4,500 per person. A family companion sharing your room is $2,200. Supplements, special tests and some other services may cost extra. Guest Services can tell you more.</p></details>
+      <details><summary>What does the stay cost?</summary><ul class="prices"><li><strong>11-day Disease Reversal Program:</strong> $4,500 per person. A family companion sharing your room is $2,200.</li><li><strong>25-day Disease Reversal Program:</strong> $8,500 per person. A family companion sharing your room is $4,300.</li></ul><p>Supplements, special tests and some other services may cost extra. Guest Services can tell you more.</p></details>
       <details><summary>Do you take insurance?</summary><p>No. This is a private-pay program, and guests agree not to ask their insurance to reimburse the program fee. Payment plans are available through Cherry.</p></details>
-      <details><summary>When can I come?</summary><p>Groups usually arrive every other Sunday. <a href="https://wildwoodhealth.com/calendar/" target="_blank" rel="noopener">See Wildwood's program dates</a>. Some dates don't have an 11-day stay, so please check the date you want with us.</p></details>
+      <details><summary>When can I come?</summary><p>Groups usually arrive every other Sunday. <a href="https://wildwoodhealth.com/calendar/" target="_blank" rel="noopener">See Wildwood's program dates</a>. Some dates don't have an 11-day or 25-day stay, so please check the date you want with us.</p></details>
       <details><summary>Can someone come with me?</summary><p>Yes. One family companion can share your room. Their stay covers classes, room and meals, but not treatment.</p></details>
       <details><summary>How do I get there?</summary><p>Chattanooga Airport is about 30 minutes away. You'll need to arrange your own ride to Wildwood. When you leave, we offer a free ride to the airport during business hours. Please arrange it with Guest Services.</p></details>
       <details><summary>Should I change my medication before the stay?</summary><p>No. Medication changes should always be made under medical supervision.</p></details>
@@ -365,10 +444,12 @@
 </section>
 
 <section class="final">
+  <img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_3-1536x864.jpg" width="1536" height="864" loading="lazy" alt="">
   <div class="wrap">
     <h2>Talk with our team</h2>
     <p>Choose a time for your 30-minute phone call.</p>
-    <a href="#calendar" class="btn">Choose a time</a>
+    <a href="#calendar" class="btn gold">Choose a time</a>
+    <p class="call">Or call Guest Services <a href="tel:+17064193883">706-419-3883</a></p>
   </div>
 </section>
 </main>
@@ -376,7 +457,7 @@
 <footer>
   <div class="wrap">
     <div>Wildwood Lifestyle Center<br>435 Lifestyle Ln, Wildwood, GA 30757<br><a href="tel:+17064193883">706-419-3883</a> · <a href="https://wildwoodhealth.org/contact/">Contact us</a></div>
-    <div style="max-width:460px">This page is for education and doesn't replace medical advice. Talk to your doctor before changing your treatment.</div>
+    <div>This page is for education and doesn't replace medical advice. Talk to your doctor before changing your treatment.</div>
   </div>
 </footer>
 
@@ -447,7 +528,7 @@ VIDEOS.forEach(v => {
   const thumb = document.createElement('button');
   thumb.className = 'v-player';
   thumb.setAttribute('aria-label', 'Play video: ' + v.title);
-  thumb.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><span class="v-play">${triangle(26, '#146647')}</span><span class="v-dur">${v.length}</span>`;
+  thumb.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><span class="v-play">${triangle(28, '#013f27')}</span><span class="v-dur">${v.length}</span>`;
   thumb.addEventListener('click', () => playStory(thumb, v));
   const meta = document.createElement('div');
   meta.className = 'v-meta';
