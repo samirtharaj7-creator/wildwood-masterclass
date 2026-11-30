@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call About an 11-Day Stay | Wildwood Lifestyle Center</title>
+<meta name="description" content="Book a 30-minute phone call with Wildwood Lifestyle Center about the 11-day Disease Reversal Program.">
+<!-- Remove this line when Wildwood has approved the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#146647">
+<link rel="icon" href="assets/wildwood-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Wildwood brand colors (from wildwoodhealth.org) */
+  :root {
+    --green: #146647;
+    --green-dark: #013f27;
+    --mint: #5abb93;
+    --leaf: #32a374;
+    --gold: #fdb92a;
+    --ink: #282828;
+    --muted: #5b6460;
+    --line: #dfe7e2;
+    --tint: #f3f8f5;
+    --head: 'Libre Baskerville', Georgia, serif;
+    --body: 'Source Sans 3', sans-serif;
+    --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 18px/1.65 var(--body); color: var(--ink); background: #fff; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--green); text-underline-offset: 3px; }
+  ::selection { background: #cfe8da; color: var(--green-dark); }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .final :focus-visible, footer :focus-visible { outline-color: #fff; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.25; color: var(--green-dark); }
+  h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 18px; }
+  .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
+  section { padding: 64px 0; }
+  figure { margin: 0; }
+
+  /* buttons */
+  .btn {
+    display: inline-block; background: var(--green); color: #fff; border: 0; border-radius: 6px;
+    font: 700 17px var(--body); padding: 15px 28px; cursor: pointer; text-decoration: none; text-align: center;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--green-dark); }
+
+  h1 { font-size: clamp(28px, 3.6vw, 42px); }
+  /* story / text sections */
+  /* guest stories: dark band with a swipeable row of videos */
+  .stories { background: var(--green-dark); color: #e7f1ec; --edge: max(20px, calc((100vw - 1100px) / 2)); }
+  .stories h2 { color: #fff; }
+  .stories-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .stories .head { max-width: 720px; }
+  .stories .head h2 { margin-bottom: 10px; }
+  .stories .head p { color: #b9d3c5; }
+  .stories :focus-visible { outline-color: var(--gold); }
+  .v-arrows { display: flex; gap: 10px; flex: none; }
+  .v-arrow {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: background .2s, opacity .2s;
+  }
+  .v-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .18); }
+  .v-arrow:disabled { opacity: .3; cursor: default; }
+  .v-track {
+    display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 4px var(--edge) 12px; scroll-padding-inline: var(--edge); scrollbar-width: none;
+  }
+  .v-track::-webkit-scrollbar { display: none; }
+  .v-slide { flex: 0 0 min(460px, 42vw); scroll-snap-align: start; }
+  .v-player {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer;
+    border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 24px 48px -26px rgba(0, 0, 0, .8);
+  }
+  .v-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .v-player:hover img { transform: scale(1.04); }
+  .v-play {
+    position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .2s;
+  }
+  .v-play svg { margin-left: 3px; }
+  .v-player:hover .v-play { transform: scale(1.07); }
+  .v-player.playing { cursor: default; }
+  .v-player.playing iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .v-dur {
+    position: absolute; z-index: 1; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 4px;
+    background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .v-meta { padding: 14px 2px 0; }
+  .v-tag { font-size: 14px; font-weight: 700; color: var(--mint); }
+  .v-meta h3 { color: #fff; font-size: 20px; margin-top: 4px; }
+  .v-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .v-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); transition: width .25s, background .25s; }
+  .v-dots span.on { width: 24px; background: var(--mint); }
+
+  /* about */
+  .about { padding-top: 32px; }
+  .campus img { height: 320px; object-fit: cover; }
+  .about-row { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; margin-top: -96px; padding-left: 32px; position: relative; }
+  .provider img { aspect-ratio: 410 / 250; object-fit: cover; border: 6px solid #fff; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .35); }
+  .about-text { padding-top: 120px; }
+  .about p { margin-bottom: 14px; max-width: 62ch; }
+
+  /* faq */
+  .faq { background: var(--tint); }
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .faq-side { position: sticky; top: 110px; }
+  .faq-side p { color: var(--muted); margin-bottom: 22px; }
+  .faq-side a { font-weight: 700; white-space: nowrap; }
+  .faq-side img { aspect-ratio: 410 / 250; object-fit: cover; max-width: 410px; }
+  .faq-list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 18px; color: var(--green-dark); }
+  details p { padding: 0 0 18px; color: var(--muted); }
+
+  /* final */
+  .final { background: var(--green); color: #fff; text-align: center; }
+  .final h2 { color: #fff; }
+  .final p { color: #d8ece2; margin-bottom: 22px; }
+  .final .btn { background: #fff; color: var(--green-dark); }
+  .final .btn:hover { background: var(--tint); }
+
+  footer { background: var(--green-dark); color: #b5cfc2; padding: 30px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: #fff; }
+
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+  header img { height: 54px; width: auto; }
+  .btn.small { padding: 11px 18px; font-size: 16px; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: #fff; padding: 12px 16px; border-radius: 6px; }
+  .skip:focus { top: 12px; }
+
+  /* introduction and calendar */
+  .btn.gold { background: var(--gold); color: var(--green-dark); }
+  .btn.gold:hover { background: #ffca57; }
+  .hero { background: var(--tint); padding: 0 0 64px; }
+  .hero-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--green-dark); min-height: 500px; }
+  .hero-text { align-self: center; justify-self: end; width: min(570px, 100%); padding: 56px 48px 120px 20px; }
+  .hero-text h1 { color: #fff; font-size: clamp(32px, 4vw, 50px); line-height: 1.18; }
+  .hero-text p { color: #e1eee7; font-size: 20px; margin: 18px 0 26px; }
+  .hero-text :focus-visible { outline-color: #fff; }
+  .hero-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .booking { position: relative; margin-top: -72px; background: #fff; border-radius: 8px; padding: 30px 28px; scroll-margin-top: 92px; box-shadow: 0 24px 50px -30px rgba(1, 63, 39, .55); }
+  .booking > p { max-width: 72ch; }
+  .booking h2 { margin-bottom: 8px; }
+  /* GoHighLevel's script hides the calendar and moves it off screen until it's ready. These keep it in place. */
+  .booking-frame {
+    display: block !important; position: relative !important; left: auto !important;
+    visibility: visible !important; opacity: 1 !important;
+    width: 100%; height: 820px; border: 0; margin: 18px 0;
+  }
+  .booking-loading { margin-top: 18px; font-weight: 700; color: var(--green-dark); }
+  .booking-loading[hidden] { display: none; }
+  .booking-help { font-size: 17px; color: var(--muted); }
+  .booking-help a { font-weight: 700; }
+
+  .campus img, .provider img, .faq-side img { width: 100%; height: auto; border-radius: 8px; }
+  .campus img { height: 320px; object-fit: cover; }
+  .provider img, .faq-side img { aspect-ratio: 410 / 250; object-fit: cover; }
+
+  /* call steps: one line joins the three, because they happen in order */
+  .steps { padding-bottom: 48px; }
+  .steps h2, .included h2 { margin-bottom: 30px; }
+  .call-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .call-steps li { position: relative; }
+  .call-steps li:not(:last-child)::after { content: ''; position: absolute; top: 39px; left: 80px; right: -36px; border-top: 3px solid var(--gold); }
+  .step-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--green); margin-bottom: 18px; }
+  .step-icon svg { width: 42px; height: 42px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .call-steps h3, .stay h3 { font-size: 20px; margin-bottom: 4px; }
+
+  /* photo tour of the stay */
+  .included { padding-top: 32px; }
+  .stay { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+  .stay .wide { grid-column: span 2; }
+  .stay img { width: 100%; height: 280px; object-fit: cover; margin-bottom: 14px; }
+  .stay .wide:first-child img { object-position: 50% 30%; }
+  .stay p { color: var(--muted); }
+
+  /* travel times: each bar's length matches the trip */
+  .travel { padding-top: 24px; }
+  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .travel-grid > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+  .drive { display: grid; gap: 20px; margin-top: 24px; }
+  .drive > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  .drive > div::after { content: ''; width: var(--t); height: 12px; margin-top: 6px; background: var(--leaf); border-radius: 0 6px 6px 0; }
+  .drive > div::before { content: ''; order: 1; flex-basis: 100%; }
+  .drive > div::after { order: 2; }
+  .drive dt { font-weight: 700; color: var(--green-dark); }
+
+  .nowrap { white-space: nowrap; }
+  summary { min-height: 48px; }
+  .v-meta h3 { line-height: 1.35; }
+  footer { font-size: 16px; }
+
+  .mobile-cta { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .mobile-cta, .v-player img, .v-play, .v-dots span { transition: none; }
+  }
+  @media (max-width: 900px) {
+    .hero-text { padding: 44px 32px 110px 20px; }
+    .stay { grid-template-columns: 1fr 1fr; }
+    .travel-grid { gap: 32px; }
+    .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-row { grid-template-columns: 1fr; gap: 24px; margin-top: -64px; padding: 0 20px; }
+    .provider { max-width: 340px; }
+    .about-text { padding-top: 0; }
+    .faq-side { position: static; }
+    .faq-side img { max-width: 100%; }
+    .v-slide { flex-basis: 72vw; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 48px 0; }
+    .hero { padding: 0 0 40px; }
+    .hero-band { grid-template-columns: 1fr; min-height: 0; }
+    .hero-photo { order: -1; height: 170px; }
+    .hero-text { justify-self: stretch; width: auto; padding: 26px 20px 76px; }
+    .hero-text p { font-size: 18px; margin: 12px 0 20px; }
+    header .wrap { height: 64px; }
+    header img { height: 44px; }
+    .booking { margin: -48px -12px 0; padding: 24px 8px; scroll-margin-top: 76px; }
+    .booking > h2, .booking > p { padding-inline: 12px; }
+    .booking-frame { height: 1080px; }
+    .call-steps { grid-template-columns: 1fr; gap: 28px; }
+    .call-steps li { padding-left: 84px; min-height: 64px; }
+    .step-icon { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+    .step-icon svg { width: 34px; height: 34px; }
+    .call-steps li:not(:last-child)::after { top: 64px; bottom: -28px; left: 30px; right: auto; border-top: 0; border-left: 3px solid var(--gold); }
+    .stay { gap: 26px 14px; }
+    .stay img { height: 160px; margin-bottom: 10px; }
+    .stay .wide img { height: 220px; }
+    .stay h3 { font-size: 18px; }
+    .travel-grid { grid-template-columns: 1fr; }
+    .campus img { height: 200px; }
+    .v-slide { flex-basis: 84vw; }
+    .v-arrows { display: none; }
+    .v-meta h3 { font-size: 18px; }
+    .mobile-cta { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 55; visibility: hidden; transform: translateY(150%); transition: transform .25s, visibility .25s; }
+    .mobile-cta.show { visibility: visible; transform: none; }
+    .mobile-cta .btn { width: 100%; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    footer { padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calendar">Skip to the calendar</a>
+
+<header>
+  <div class="wrap">
+    <a href="https://wildwoodhealth.com/"><img src="assets/wildwood-logo.png" alt="Wildwood Lifestyle Center" width="196" height="86"></a>
+    <a href="#calendar" class="btn small">Choose a time</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-band">
+    <div class="hero-text">
+      <h1>Talk with us about an <span class="nowrap">11-day</span> stay at Wildwood</h1>
+      <p>Book a 30-minute phone call with our team. We'll talk about your health, answer your questions, and help you see whether our Disease Reversal Program is a good fit.</p>
+      <a href="#calendar" class="btn gold">Choose a time</a>
+    </div>
+    <img class="hero-photo" src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_1-1536x864.jpg" width="1536" height="864" fetchpriority="high" alt="Tall trees and open lawn beside a path at Wildwood in autumn">
+  </div>
+  <div class="wrap">
+    <div class="booking" id="calendar" tabindex="-1">
+      <h2>Choose a time for your call</h2>
+      <p>Pick a date and time, then answer a few questions about your health so we can prepare for your call. Scroll down in the form to see every question. We'll call the number you enter. Please check that the time zone shown is yours.</p>
+      <p class="booking-loading" id="bookingLoading" role="status">Loading the calendar…</p>
+      <iframe class="booking-frame" id="wildwood-booking" src="https://api.leadconnectorhq.com/widget/bookings/wildwood-call-with-our-team" title="Calendar: choose a time for your call with Wildwood"></iframe>
+      <p class="booking-help">Trouble with the calendar? <a href="https://api.leadconnectorhq.com/widget/bookings/wildwood-call-with-our-team" target="_blank" rel="noopener">Open it in a new tab</a> or call Guest Services at <a class="nowrap" href="tel:+17064193883">706-419-3883</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>What happens on the call</h2>
+    <ol class="call-steps">
+      <li>
+        <span class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h6l3 9-4 3a22 22 0 0 0 9 9l3-4 9 3v6a5 5 0 0 1-5 5C20 38 10 28 9 13a5 5 0 0 1 5-5z"/></svg></span>
+        <h3>We ask about your health</h3>
+        <p>Tell us what's going on and what you've already tried.</p>
+      </li>
+      <li>
+        <span class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H24l-9 8v-8H8z"/><path d="M20 18a4 4 0 1 1 5.5 3.7c-1 .5-1.5 1-1.5 2.3M24 27.5v.2"/></svg></span>
+        <h3>You ask your questions</h3>
+        <p>Family is welcome to join. It helps to have your medication list nearby.</p>
+      </li>
+      <li>
+        <span class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h24v32H12z"/><path d="M18 24l4.5 4.5L31 19"/></svg></span>
+        <h3>We tell you what we think</h3>
+        <p>We'll say plainly whether we think the program is a good fit. If it isn't, we'll say so.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Photos below load from Wildwood's own website (wildwoodhealth.com/disease-reversal/) -->
+<section class="included">
+  <div class="wrap">
+    <h2>What's included in the 11 days</h2>
+    <ul class="stay">
+      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/Sherman.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood provider in a white coat listening to a guest">
+        <h3>Visits with a physician or nurse practitioner</h3><p>Lab work at the start and end of your stay.</p></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/hydrtherapy.jpg" width="1280" height="1140" loading="lazy" alt="A guest resting under warm blankets with a cool towel on the forehead">
+        <h3>Hot and cold therapy</h3><p>Along with prescribed natural remedies.</p></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/cooking-left.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood cooking teacher pouring from a blender into a bowl">
+        <h3>Healthy cooking classes</h3><p>And health lectures.</p></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nutrition.jpg" width="1280" height="1140" loading="lazy" alt="A bowl of avocado, carrots, beans, corn and grains">
+        <h3>Plant-based meals</h3><p>Prepared by our chefs.</p></li>
+      <li><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_4-1536x864.jpg" width="1536" height="864" loading="lazy" alt="A wooden bench beside a leaf-covered trail in the woods">
+        <h3>25 miles of trails</h3><p>For simple exercise, like walking.</p></li>
+      <li class="wide"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/LSC_Room2.jpg" width="1280" height="1140" loading="lazy" alt="A guest room with two made beds and a large window">
+        <h3>Your room</h3><p>On Wildwood's 640 acres.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Guest videos from Wildwood's YouTube channels (same list as index.html) -->
+<section class="stories">
+  <div class="wrap stories-head">
+    <div class="head">
+      <h2>Guests who came to Wildwood with diabetes</h2>
+      <p>Choose a story to watch. Every person's experience is different.</p>
+    </div>
+  <div class="v-arrows">
+      <button class="v-arrow" data-dir="-1" aria-label="Previous story"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="v-arrow" data-dir="1" aria-label="Next story"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="v-track" id="videoGrid" role="list" aria-label="Guest stories"></div>
+  <div class="v-dots" id="videoDots" aria-hidden="true"></div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <figure class="campus">
+      <img src="assets/photos/campus.webp" width="1000" height="350" loading="lazy" alt="Aerial view of the Wildwood campus, with open fields surrounded by woods">
+    </figure>
+    <div class="about-row">
+      <figure class="provider">
+        <img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_3-1536x864.jpg" width="1536" height="864" loading="lazy" alt="A lake at Wildwood with wooded hills behind it">
+      </figure>
+      <div class="about-text">
+        <h2>About Wildwood</h2>
+        <p>Wildwood Lifestyle Center has worked with people who have chronic disease for over 80 years. Our clinic team uses plant-based nutrition, exercise, natural remedies and, when it's needed, conventional medicine.</p>
+        <p>We're a Christian ministry, and we care for the whole person. People of all faiths are welcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="travel">
+  <div class="wrap travel-grid">
+    <img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/nature_2-1536x864.jpg" width="1536" height="864" loading="lazy" alt="The stone Wildwood Lifestyle Center sign at the entrance">
+    <div>
+      <h2>Getting to Wildwood</h2>
+      <p>We're in Wildwood, Georgia. These are the approximate travel times from each airport.</p>
+      <dl class="drive">
+        <div style="--t:20%"><dt>Chattanooga (CHA)</dt><dd>30 minutes</dd></div>
+        <div style="--t:80%"><dt>Atlanta (ATL)</dt><dd>2 hours</dd></div>
+        <div style="--t:100%"><dt>Nashville (BNA)</dt><dd>2½ hours</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2>Questions</h2>
+      <p>Would you rather call us? Guest Services is at <a class="nowrap" href="tel:+17064193883">706-419-3883</a>.</p>
+      <img src="assets/photos/group.webp" width="410" height="250" loading="lazy" alt="Five smiling women of different ages standing arm in arm">
+    </div>
+    <div class="faq-list">
+      <details><summary>What does the stay cost?</summary><p>The 11-day program is $4,500 per person. A family companion sharing your room is $2,200. Supplements, special tests and some other services may cost extra. Guest Services can tell you more.</p></details>
+      <details><summary>Do you take insurance?</summary><p>No. This is a private-pay program, and guests agree not to ask their insurance to reimburse the program fee. Payment plans are available through Cherry.</p></details>
+      <details><summary>When can I come?</summary><p>Groups usually arrive every other Sunday. <a href="https://wildwoodhealth.com/calendar/" target="_blank" rel="noopener">See Wildwood's program dates</a>. Some dates don't have an 11-day stay, so please check the date you want with us.</p></details>
+      <details><summary>Can someone come with me?</summary><p>Yes. One family companion can share your room. Their stay covers classes, room and meals, but not treatment.</p></details>
+      <details><summary>How do I get there?</summary><p>Chattanooga Airport is about 30 minutes away. You'll need to arrange your own ride to Wildwood. When you leave, we offer a free ride to the airport during business hours. Please arrange it with Guest Services.</p></details>
+      <details><summary>Should I change my medication before the stay?</summary><p>No. Medication changes should always be made under medical supervision.</p></details>
+      <details><summary>Do I have to sign up for the program on the call?</summary><p>No. There's no obligation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Talk with our team</h2>
+    <p>Choose a time for your 30-minute phone call.</p>
+    <a href="#calendar" class="btn">Choose a time</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Wildwood Lifestyle Center<br>435 Lifestyle Ln, Wildwood, GA 30757<br><a href="tel:+17064193883">706-419-3883</a> · <a href="https://wildwoodhealth.org/contact/">Contact us</a></div>
+    <div style="max-width:460px">This page is for education and doesn't replace medical advice. Talk to your doctor before changing your treatment.</div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta"><a href="#calendar" class="btn">Choose a time</a></div>
+
+<script>
+const VIDEOS = [
+  { id: 'EMo9XgYyGI0', title: 'Rodney lowered his blood sugar naturally', tag: 'Type 2 diabetes', length: '1:36' },
+  { id: 'FLqFzCYqCcg', title: 'Sean asks: is reversing type 2 diabetes real?', tag: 'Type 2 diabetes', length: '17:52' },
+  { id: 'u-9nB9RZeSg', title: '"My A1C and diabetes kept getting worse"', tag: 'A1C', length: '2:32' }
+];
+
+function reduceMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+/* Loading note: GoHighLevel's script sets the frame's opacity to 1 once the calendar is ready */
+const bookingFrame = document.getElementById('wildwood-booking');
+const bookingLoading = document.getElementById('bookingLoading');
+const loadingWatch = new MutationObserver(() => {
+  if (bookingFrame.style.opacity !== '1') return;
+  bookingLoading.hidden = true;
+  loadingWatch.disconnect();
+});
+loadingWatch.observe(bookingFrame, { attributes: true, attributeFilter: ['style'] });
+// Still not ready after 20 seconds: point people to the backup link
+setTimeout(() => {
+  if (!bookingLoading.hidden) bookingLoading.textContent = "If you don't see the calendar, use the link or phone number below it.";
+}, 20000);
+
+/* Phone button: hidden while the calendar is on screen */
+const mobileCta = document.getElementById('mobileCta');
+new IntersectionObserver(([e]) => mobileCta.classList.toggle('show', !e.isIntersecting))
+  .observe(document.getElementById('calendar'));
+
+/* ============ Videos: play on the page, one at a time ============ */
+const embed = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+  allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title.replace(/"/g, '&quot;')}"></iframe>`;
+
+// testimonies: a swipeable row; tapping a card plays it in place, one video at a time
+const track = document.getElementById('videoGrid');
+const dots = document.getElementById('videoDots');
+const triangle = (n, color) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="${color}"/></svg>`;
+let playingStory = null; // { thumb, player }
+
+function playStory(thumb, v) {
+  stopStory();
+  const player = document.createElement('div');
+  player.className = 'v-player playing';
+  player.innerHTML = embed(v.id, v.title);
+  thumb.replaceWith(player);
+  playingStory = { thumb, player };
+  storyWatch.observe(player);
+}
+function stopStory() {
+  if (!playingStory) return;
+  storyWatch.unobserve(playingStory.player);
+  playingStory.player.replaceWith(playingStory.thumb);
+  playingStory = null;
+}
+// stop a video once it's swiped (or scrolled) mostly out of view
+const storyWatch = new IntersectionObserver(entries => entries.forEach(e => {
+  if (playingStory && e.target === playingStory.player && e.intersectionRatio < 0.3) stopStory();
+}), { threshold: [0, 0.3] });
+
+VIDEOS.forEach(v => {
+  const slide = document.createElement('div');
+  slide.className = 'v-slide';
+  slide.setAttribute('role', 'listitem');
+  const thumb = document.createElement('button');
+  thumb.className = 'v-player';
+  thumb.setAttribute('aria-label', 'Play video: ' + v.title);
+  thumb.innerHTML = `<img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><span class="v-play">${triangle(26, '#146647')}</span><span class="v-dur">${v.length}</span>`;
+  thumb.addEventListener('click', () => playStory(thumb, v));
+  const meta = document.createElement('div');
+  meta.className = 'v-meta';
+  meta.innerHTML = `<span class="v-tag">${v.tag} · ${v.length}</span><h3>${v.title}</h3>`;
+  slide.append(thumb, meta);
+  track.append(slide);
+});
+
+// arrows and dots
+const slides = [...track.children];
+dots.innerHTML = slides.map(() => '<span></span>').join('');
+const arrows = document.querySelectorAll('.v-arrow');
+function step() { return slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+function updateCarousel() {
+  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  const i = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step());
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+  arrows[0].disabled = track.scrollLeft <= 2;
+  arrows[1].disabled = atEnd;
+}
+arrows.forEach(a => a.addEventListener('click', () => {
+  track.scrollBy({ left: +a.dataset.dir * step(), behavior: reduceMotion() ? 'auto' : 'smooth' });
+}));
+let carouselTick = false;
+track.addEventListener('scroll', () => {
+  if (carouselTick) return;
+  carouselTick = true;
+  requestAnimationFrame(() => { updateCarousel(); carouselTick = false; });
+}, { passive: true });
+addEventListener('resize', updateCarousel);
+updateCarousel();
+
+</script>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</body>
+</html>
