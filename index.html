@@ -127,6 +127,7 @@
   .done { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
   .done.show { display: block; }
   .done p { margin: 8px 0 18px; }
+  .done .cal + p { margin-top: 24px; }
   .cal { display: flex; gap: 10px; flex-wrap: wrap; }
 
   /* story / text sections */
@@ -320,7 +321,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="intro">
-      <p class="kicker">For people with Pre-Diabetes or Type 2 Diabetes: watch this before you settle for more medication.</p>
+      <p class="kicker">For people with Neuropathy or Type 2 Diabetes: watch this before you settle for more medication.</p>
       <h1>Discover a 3-step approach that could eliminate your dependence on diabetes medication and insulin.</h1>
       <p class="lead">Daniel, a registered nurse, had diabetes for over 30 years and was taking 12 medications a day. At Wildwood, he came off insulin.</p>
     </div>
@@ -391,7 +392,11 @@
         </div>
 
         <div class="done" id="done" aria-live="polite">
-          <p><b>You're registered.</b> Add the webinar to your calendar so you don't miss it:</p>
+          <p><b>You're registered.</b> Watch live on YouTube on Monday, December 14 at 6:30 PM Eastern:</p>
+          <div class="cal">
+            <a class="btn small" id="watchLink" target="_blank" rel="noopener">Open the YouTube page</a>
+          </div>
+          <p>Add the webinar to your calendar so you don't miss it:</p>
           <div class="cal">
             <a class="btn small" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
             <a class="btn small outline" id="ics" download="wildwood-diabetes-webinar.ics">Apple / Outlook</a>
@@ -553,6 +558,8 @@ const CONFIG = {
   // Leave empty to roll to next Thursday at 7pm Eastern.
   sessionDate: '2026-12-14T18:30:00-05:00', // Monday, Dec 14, 6:30 pm Eastern
   sessionLengthMinutes: 60,
+  // YouTube livestream page, shown after someone registers and added to their calendar reminder
+  watchUrl: 'https://youtube.com/live/gfP8bBHnwDQ',
   // Video next to the form (Daniel's story)
   tourVideoId: 'R_PX1gGuqjU',
   // Where sign-ups are sent (your CRM or email tool's webhook). Empty = nothing is sent.
@@ -643,7 +650,8 @@ function showDone() {
   document.getElementById('done').classList.add('show');
   mobileCta.classList.remove('show');
   const fmt = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
-  const details = 'Free live webinar from Wildwood Lifestyle Center. The YouTube link is in your email.';
+  document.getElementById('watchLink').href = CONFIG.watchUrl;
+  const details = 'Free live webinar from Wildwood Lifestyle Center. Watch on YouTube: ' + CONFIG.watchUrl;
   document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
     encodeURIComponent(CONFIG.title) + '&dates=' + fmt(session) + '/' + fmt(sessionEnd) + '&details=' + encodeURIComponent(details);
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wildwood//Diabetes Webinar//EN', 'BEGIN:VEVENT',
