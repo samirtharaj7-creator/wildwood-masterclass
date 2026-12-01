@@ -204,6 +204,19 @@
   .v-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); transition: width .25s, background .25s; }
   .v-dots span.on { width: 24px; background: var(--mint); }
 
+  /* presenters */
+  .presenters { background: var(--tint); }
+  .pres-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+  .pres { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: start; background: #fff; border: 1px solid #cfe3d8; border-radius: 8px; padding: 30px; }
+  .pres-mono { position: relative; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; background: var(--green-dark); color: var(--gold); font: 700 30px/104px var(--head); text-align: center; }
+  .pres-mono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pres h3 { font-size: 22px; margin-bottom: 2px; }
+  .pres-role { font-weight: 700; color: var(--green); font-size: 16px; margin-bottom: 10px; }
+  .pres p + p { margin-top: 12px; }
+  .pres .pres-role + p { margin-top: 0; }
+  @media (max-width: 900px) { .pres-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .pres { grid-template-columns: 1fr; padding: 24px; } }
+
   /* who */
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
   .fit-box { border-radius: 8px; padding: 30px; }
@@ -443,6 +456,30 @@
 </section>
 
 <!-- Diabetes testimonies, embedded from Wildwood's YouTube channels -->
+<section class="presenters">
+  <div class="wrap">
+    <h2>Who you'll hear from</h2>
+    <div class="pres-grid">
+      <div class="pres">
+        <div class="pres-mono"><span aria-hidden="true">GS</span><img src="assets/photos/dr-steinke.webp" width="400" height="400" loading="lazy" alt="Dr. Greg Steinke" onerror="this.remove()"></div>
+        <div>
+          <h3>Dr. Greg Steinke, M.D., M.P.H.</h3>
+          <p class="pres-role">Wildwood Health Institute</p>
+          <p>Dr. Steinke is a Loma Linda University graduate, board-certified in Family and Preventive Medicine with an emphasis on Lifestyle Medicine. A published author and community educator, he leads this webinar.</p>
+        </div>
+      </div>
+      <div class="pres">
+        <div class="pres-mono"><span aria-hidden="true">JK</span><img src="assets/photos/dr-kelly.webp" width="400" height="400" loading="lazy" alt="Dr. John Kelly" onerror="this.remove()"></div>
+        <div>
+          <h3>Dr. John Kelly, M.D., M.P.H., FACLM</h3>
+          <p class="pres-role">Founding president, American College of Lifestyle Medicine</p>
+          <p>Dr. Kelly is a pioneer of modern lifestyle medicine and a board-certified physician in preventive and lifestyle medicine. He has received the American Medical Association's Excellence in Medicine Award and ACLM's inaugural Trailblazer Award.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="stories">
   <div class="wrap stories-head">
     <div class="head">
