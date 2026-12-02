@@ -1,4 +1,4 @@
-# Wildwood – Free "Reverse Diabetes Naturally" Class
+# Wildwood – Free "Discover a 3-Step Approach" Diabetes Class
 
 A one-page sign-up site for Wildwood Lifestyle Center's free online diabetes class.
 
