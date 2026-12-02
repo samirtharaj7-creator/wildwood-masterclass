@@ -2,7 +2,7 @@
 
 A one-page sign-up site for Wildwood Lifestyle Center's free online diabetes class.
 
-**Live page:** https://samirtharaj7-creator.github.io/wildwood-masterclass/
+**Live page:** https://webinar.wildwoodhealth.com/
 
 ## Before launch
 
