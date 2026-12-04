@@ -138,6 +138,15 @@ fbq('track', 'PageView');
   .done { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
   .done.show { display: block; }
   .done p { margin: 8px 0 18px; }
+
+  /* registration paused (CONFIG.registrationPaused) */
+  .paused-note { display: none; }
+  .paused-note p { margin-top: 10px; color: var(--muted); }
+  body.paused .paused-note { display: block; }
+  body.paused #formWrap, body.paused .final .countdown, body.paused .final > .wrap > p { display: none; }
+  body.paused a.btn[href="#register"] { background: #9aa3ad; color: #fff; cursor: default; }
+  body.paused .ticket { filter: grayscale(1); opacity: .55; }
+  body.paused .hb-long, body.paused .hb-short { display: none !important; }
   .done .cal + p { margin-top: 24px; }
   .cal { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -391,6 +400,10 @@ fbq('track', 'PageView');
       </div>
 
       <div class="signup" id="register">
+        <div class="paused-note">
+          <h2>New date coming soon</h2>
+          <p>We're moving this class to a new date, so registration is paused for now. Please check back soon, or call us at <a href="tel:+17068201493">(706) 820-1493</a>.</p>
+        </div>
         <div id="formWrap">
           <h2>Save your spot</h2>
           <p class="when" id="sessionText">Next class: loading…</p>
@@ -605,6 +618,8 @@ fbq('track', 'PageView');
 <script>
 /* ============ SETTINGS: edit these ============ */
 const CONFIG = {
+  // true = sign-ups closed: form removed, buttons greyed, "New date coming soon" shown. Set to false to reopen.
+  registrationPaused: true,
   // Date and time of the next live class, with time zone, e.g. '2026-11-19T19:00:00-05:00'.
   // Leave empty to roll to next Thursday at 7pm Eastern.
   sessionDate: '2026-12-14T18:30:00-05:00', // Monday, Dec 14, 6:30 pm Eastern
@@ -652,6 +667,7 @@ tzSel.addEventListener('change', showZone); showZone();
 
 const pad = n => String(n).padStart(2, '0');
 function tick() {
+  if (CONFIG.registrationPaused) return; // countdown hidden while there's no date
   let s = Math.max(0, Math.floor((session - new Date()) / 1000));
   const d = Math.floor(s / 86400); s %= 86400;
   const h = Math.floor(s / 3600); s %= 3600;
@@ -663,6 +679,16 @@ function tick() {
   document.getElementById('topCountdown').textContent = (d ? d + 'd ' : '') + h + 'h ' + pad(m) + 'm';
 }
 tick(); setInterval(tick, 1000);
+
+/* ============ Registration paused ============ */
+if (CONFIG.registrationPaused) {
+  document.body.classList.add('paused');
+  const f = document.querySelector('#formWrap iframe');
+  if (f) f.remove(); // no form = no sign-ups
+  document.querySelectorAll('a.btn[href="#register"]').forEach(a => { a.textContent = 'Registration paused'; });
+  document.getElementById('topCountdown').textContent = 'New date coming soon';
+  document.querySelector('.final h2').textContent = 'New date coming soon';
+}
 
 /* ============ Header + phone button ============ */
 const header = document.querySelector('header');
@@ -820,7 +846,7 @@ exitModal.addEventListener('keydown', e => {
 });
 addEventListener('keydown', e => e.key === 'Escape' && closeExit());
 document.addEventListener('mouseout', e => {
-  if (e.clientY > 10 || e.relatedTarget || registered || sessionStorage.getItem('ww_exit') || innerWidth < 900) return;
+  if (CONFIG.registrationPaused || e.clientY > 10 || e.relatedTarget || registered || sessionStorage.getItem('ww_exit') || innerWidth < 900) return;
   if (performance.now() < 10000) return;
   sessionStorage.setItem('ww_exit', '1');
   openExit();
