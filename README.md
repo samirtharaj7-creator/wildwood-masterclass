@@ -1,15 +1,14 @@
-# Wildwood – Free "Discover a 3-Step Approach" Diabetes Class
+# Wildwood: free webinar on type 2 diabetes
 
-A one-page sign-up site for Wildwood Lifestyle Center's free online diabetes class.
+A one-page site for Wildwood Health Institute. Visitors watch the webinar on the page, then book a discovery call.
 
 **Live page:** https://webinar.wildwoodhealth.com/
 
-## Before launch
+## Add the webinar video
 
-Open `index.html` and edit the `CONFIG` block near the bottom:
+Open `index.html` and put the 11-character YouTube ID in `CONFIG.webinarVideoId`, near the bottom. While it is empty, the page says the video is coming soon.
 
-- `sessionDate` – date and time of the next live class (it currently rolls to next Thursday, 7pm Eastern)
-- Sign-ups go to the GoHighLevel form "Wildwood Diabetes Webinar Dec 14 – Registration" (Wildwood Health Institute sub-account), embedded in the page
-- `tourVideoId` – the video next to the form (currently Daniel's story)
-
-The guest videos are listed in `VIDEOS`, just below `CONFIG`. They're embedded from Wildwood's YouTube channels.
+- Calls are booked on the GoHighLevel calendar "Wildwood - Call with our team", embedded in the page.
+- The guest videos are listed in `STORIES`, just below `CONFIG`.
+- `watch.html` was the review address and now sends people to the main page.
+- The earlier sign-up page for the January 12 live webinar is in the git history (commit `1bb2c09`).
