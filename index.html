@@ -175,7 +175,7 @@ fbq('track', 'PageView');
   details[open] summary::after { rotate: 225deg; translate: 0 3px; }
   details p { padding: 0 40px 24px 0; }
 
-  footer.dark { background: var(--green-deep); font-size: 16px; line-height: 1.6; padding: 48px 0 56px; color: #d3e4db; }
+  footer.dark { background: var(--green-deep); font-size: 16px; line-height: 1.6; padding: 48px 0 calc(130px + env(safe-area-inset-bottom)); color: #d3e4db; } /* bottom room so the fixed bar never covers the last line */
   footer .wrap { display: grid; gap: 16px; }
   footer p { max-width: 95ch; }
 
@@ -220,7 +220,7 @@ fbq('track', 'PageView');
     .booking-frame { height: 1080px; }
     .bar-text { display: none; }
     .bar .btn { flex: 1; }
-    footer { padding-bottom: 110px; }
+    footer.dark { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
