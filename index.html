@@ -25,206 +25,173 @@ fbq('track', 'PageView');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Wildwood brand colors (from wildwoodhealth.org) */
+  /* Fira Sans sits close to the Wildwood logo lettering; PT Serif is for reading */
   :root {
-    --green: #146647;
-    --green-dark: #013f27;
-    --green-deep: #002c1b;
-    --mint: #a9dcc5;
-    --gold: #fdb92a;
-    --gold-hover: #ffca57;
-    --ink: #26302b;
-    --muted: #505c56;
-    --line: #d5e2da;
-    --tint: #f1f7f3;
-    --head: 'Libre Baskerville', Georgia, serif;
-    --body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+    --green: #146647; --green-dark: #013f27; --green-deep: #002c1b; --line: #c9d3cd;
+    --gold: #fdb92a; --gold-hover: #ffca57; --ink: #222725; --muted: #525a56;
+    --head: 'Fira Sans', 'Trebuchet MS', sans-serif; --body: 'PT Serif', Georgia, serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { font: 19px/1.6 var(--body); color: var(--ink); background: #fff; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { font: 20px/1.6 var(--body); color: var(--ink); background: #fff; }
   img { max-width: 100%; display: block; }
-  button { font: inherit; color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
   a { color: var(--green); text-underline-offset: 3px; }
   :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .dark :focus-visible { outline-color: #fff; }
-  h1, h2, h3 { font-family: var(--head); line-height: 1.3; color: var(--green-dark); text-wrap: balance; }
-  h2 { font-size: clamp(26px, 3vw, 36px); }
-  p { text-wrap: pretty; }
-  section { padding: 88px 0; }
-  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); color: var(--green-dark); }
+  h1 { font-size: clamp(31px, 3.9vw, 50px); font-weight: 500; line-height: 1.2; }
+  h2 { font-size: clamp(27px, 2.8vw, 36px); font-weight: 500; line-height: 1.25; }
+  h3 { font-size: 22px; font-weight: 600; line-height: 1.35; }
+  .wrap { width: min(1120px, 100% - 56px); margin-inline: auto; }
   .dark { color: #fff; background: var(--green-dark); }
-  .dark h1, .dark h2, .dark h3 { color: #fff; }
+  .dark h2, .dark h3, .dark a:not(.btn) { color: #fff; }
   .nowrap { white-space: nowrap; }
+  figcaption { font-size: 16px; font-style: italic; line-height: 1.45; color: var(--muted); margin-top: 8px; }
 
-  .btn {
-    display: inline-block; background: var(--gold); color: var(--green-deep); border-radius: 10px;
-    font-weight: 700; font-size: 20px; line-height: 1.25; padding: 18px 34px; text-decoration: none; text-align: center;
-    transition: background .15s, transform .15s;
-  }
+  .btn { display: inline-block; border: 0; background: var(--gold); color: var(--green-deep); border-radius: 5px; font-family: var(--head); font-weight: 600; font-size: 20px; line-height: 1.3; padding: 15px 26px; text-decoration: none; text-align: center; transition: background .15s; }
   .btn:hover { background: var(--gold-hover); }
-  .btn:active { transform: scale(.98); }
-  .cta-note { font-size: 17px; color: var(--muted); margin-top: 12px; }
 
-  /* header: scrolls away, so the video gets the screen */
-  header { background: #fff; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
-  header img { height: 52px; width: auto; }
-  header a.tel { font-weight: 600; text-decoration: none; padding: 10px 0; }
-  header a.tel:hover { text-decoration: underline; }
+  /* stays at the top, so the book button is always in reach */
+  header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  header img { height: 54px; width: auto; }
+  .head-right { display: flex; align-items: center; gap: 28px; }
+  header .btn { font-size: 18px; padding: 12px 20px; white-space: nowrap; }
+  header .tel { font-family: var(--head); font-weight: 500; font-size: 21px; text-decoration: none; }
+  header .tel:hover { text-decoration: underline; }
 
-  /* hero: the video straddles the green band and the page below it */
-  .hero { position: relative; padding: 44px 0 72px; text-align: center; background: #fff; isolation: isolate; }
-  .hero-bg { position: absolute; inset: 0 0 330px; z-index: -1; background: var(--green-dark); }
-  .hero-bg svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: 150px; display: block; }
-  .kicker { font-size: 20px; line-height: 1.45; color: var(--mint); max-width: 46ch; margin: 0 auto 14px; text-wrap: balance; }
-  .hero h1 { color: #fff; font-size: clamp(25px, 3.3vw, 40px); max-width: 23em; margin: 0 auto 32px; }
-  .hero-cta { margin-top: 34px; }
-
-  /* webinar video */
-  .video { position: relative; width: min(920px, 100%); aspect-ratio: 16/9; margin-inline: auto; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0, 44, 27, .75); container-type: inline-size; }
+  /* opening: the headline, then the video with its two doctors beside it */
+  .open { padding: 34px 0 76px; }
+  .open .for { font-size: 21px; color: var(--muted); margin-bottom: 10px; }
+  .open h1 { max-width: 23em; text-wrap: balance; margin-bottom: 34px; }
+  .open .grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 44px; }
+  .video { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--green-dark); container-type: inline-size; }
   .video iframe, .story-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .poster { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; text-align: left; background: #e6f1ea; }
-  .poster:focus-visible { outline-offset: -6px; outline-color: var(--green); }
-  .poster-text { display: flex; flex-direction: column; justify-content: center; padding: 0 2cqw 0 5cqw; }
-  .poster-title { font: 700 4.5cqw/1.25 var(--head); color: var(--green-dark); }
-  .poster-names { font-size: max(13px, 2.1cqw); line-height: 1.35; margin-top: 2cqw; color: var(--ink); }
-  .poster-play { display: inline-flex; align-items: center; gap: 1.4cqw; align-self: flex-start; margin-top: 3.4cqw; background: var(--green); color: #fff; font-weight: 700; font-size: max(14px, 2.3cqw); line-height: 1; padding: 1.7cqw 2.8cqw 1.7cqw 2cqw; border-radius: 999px; transition: background .15s; }
-  .poster-play svg { width: 3.4cqw; min-width: 18px; height: auto; }
-  .poster:hover .poster-play { background: var(--green-dark); }
-  .poster-faces { display: flex; align-items: center; justify-content: center; padding-right: 3cqw; }
-  .poster-faces img { width: 24cqw; height: 24cqw; border-radius: 50%; border: .6cqw solid #fff; }
-  .poster-faces img + img { margin-left: -3cqw; }
-  .placeholder-tag { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green-deep); color: #fff; font-size: 15px; line-height: 1.3; padding: 8px 14px; text-align: center; }
+  .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: var(--green-dark); color: #fff; text-align: left; display: grid; grid-template-columns: 1fr 28.125cqw; }
+  .poster:focus-visible { outline-offset: -6px; }
+  .poster-text { padding: 5cqw 3cqw 0 5cqw; }
+  .poster-title { display: block; font: 500 6.4cqw/1.22 var(--head); }
+  .poster-play { display: inline-block; margin-top: 4.5cqw; background: var(--gold); color: var(--green-deep); font: 600 max(16px, 2.8cqw)/1 var(--head); padding: 2.1cqw 3.2cqw; border-radius: 5px; }
+  .poster:hover .poster-play { background: var(--gold-hover); }
+  .poster-play svg { width: .8em; height: .8em; margin-right: .55em; vertical-align: -.04em; }
+  .poster-faces { display: grid; grid-template-rows: 1fr 1fr; height: 56.25cqw; }
+  .poster-faces img { width: 28.125cqw; height: 28.125cqw; object-fit: cover; }
+  .placeholder-tag { position: absolute; inset: auto 28.125cqw 0 0; background: var(--green-deep); color: #fff; font-size: 16px; line-height: 1.3; padding: 8px 14px; text-align: center; }
   .video.ready .placeholder-tag { display: none; }
+  .who h2 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+  .who dt { font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--green-dark); }
+  .who dd { font-size: 18px; line-height: 1.5; margin: 3px 0 18px; }
+  .who .btn { margin-top: 6px; }
+  .who .small { font-size: 17px; color: var(--muted); margin-top: 10px; }
 
-  /* what the webinar covers */
-  .covers { padding-top: 24px; }
-  .covers h2 { margin-bottom: 36px; }
-  .covers ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
-  .covers li { border-top: 1px solid var(--line); padding: 24px 0 28px; }
-  .covers h3 { font-size: 20px; line-height: 1.4; margin-bottom: 8px; }
-  .covers p { color: var(--muted); }
-  .docs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; margin-top: 44px; }
-  .doc { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
-  .doc img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
-  .doc h3 { font-size: 19px; }
-  .doc p { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 6px; }
+  /* the webinar, in sentences */
+  .about { border-top: 1px solid var(--line); padding: 72px 0 84px; }
+  .about .if { font-size: clamp(23px, 2.35vw, 30px); line-height: 1.5; max-width: 34em; margin-bottom: 60px; }
+  .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; margin-top: 28px; }
+  .topics img { width: 100%; height: auto; }
+  .topics h3 { margin-top: 18px; }
+  .topics p { margin-top: 4px; }
 
-  /* guest stories: one player and a list */
-  .stories { background: var(--tint); }
-  .stories-head { max-width: 680px; margin-bottom: 34px; }
-  .stories-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px; align-items: start; }
-  .story-main { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; }
-  .story-main button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+  .why dt { font: 600 22px/1.35 var(--head); color: var(--green-dark); }
+  .why dd { margin-top: 4px; }
+
+  .stories { background: #eaf0ec; padding: 76px 0 84px; }
+  .stories-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 44px; margin-top: 30px; }
+  .story-main { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+  .story-main button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; }
   .story-main button:focus-visible { outline-offset: -6px; outline-color: #fff; }
   .story-main img { width: 100%; height: 100%; object-fit: cover; }
-  .story-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform .15s; }
-  .story-main button:hover .story-play { transform: scale(1.06); }
+  .story-play { position: absolute; right: 0; bottom: 0; width: 84px; height: 68px; background: var(--gold); display: grid; place-items: center; }
+  .story-main button:hover .story-play { background: var(--gold-hover); }
   .story-now { margin-top: 18px; }
-  .story-now h3 { font-size: 22px; }
-  .story-now p { margin-top: 6px; color: var(--muted); }
-  .story-list { list-style: none; display: grid; gap: 10px; }
-  .story-list button { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; width: 100%; text-align: left; border: 2px solid transparent; border-radius: 12px; background: #fff; padding: 10px; cursor: pointer; transition: border-color .15s; }
-  .story-list button:hover { border-color: var(--line); }
-  .story-list button[aria-current="true"] { border-color: var(--green); }
-  .story-list img { width: 132px; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; }
-  .story-list b { display: block; line-height: 1.35; font-size: 18px; color: var(--green-dark); }
-  .story-list span span { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; }
-  .center { text-align: center; margin-top: 48px; }
+  .story-now p { margin-top: 4px; }
+  .story-list { list-style: none; }
+  .story-list li + li { margin-top: 16px; }
+  .story-list button { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: start; width: 100%; text-align: left; border: 0; background: none; padding: 0; }
+  .story-list img { width: 128px; height: 72px; object-fit: cover; }
+  .story-list b { display: block; font: 500 18px/1.35 var(--head); color: var(--green-dark); }
+  .story-list button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .story-list button[aria-current="true"] img { outline: 4px solid var(--gold); }
+  .story-list span span { display: block; font-size: 16px; line-height: 1.5; color: var(--muted); }
 
-  /* why wildwood */
-  .why .wrap { display: grid; grid-template-columns: .85fr 1fr; gap: 72px; align-items: center; }
-  .why-photo img { width: 100%; height: auto; aspect-ratio: 1; object-position: 75% 50%; object-fit: cover; border-radius: 16px; }
-  .why dl { margin-top: 26px; }
-  .why dl > div { padding: 20px 0; border-top: 1px solid var(--line); }
-  .why dt { font: 700 20px/1.4 var(--head); color: var(--green-dark); }
-  .why dd { margin-top: 5px; color: var(--muted); }
+  .why { padding: 84px 0; }
+  .why .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 60px; align-items: start; }
+  .why-photo img { width: 100%; height: auto; }
+  .why-photo figure + figure { margin-top: 28px; }
+  .why dl { margin-top: 24px; display: grid; gap: 22px; }
 
-  /* booking */
-  .book .wrap { display: grid; grid-template-columns: .78fr 1.22fr; gap: 64px; align-items: start; }
-  .book-head p { margin-top: 14px; color: #dcebe3; }
-  .book-side .steps { list-style: none; margin-top: 34px; counter-reset: s; }
-  .steps li { counter-increment: s; position: relative; padding: 0 0 26px 56px; }
-  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 18px; display: grid; place-items: center; line-height: 1; }
-  .steps li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 44px; bottom: 8px; width: 2px; background: rgba(255, 255, 255, .22); }
-  .steps h3 { font-size: 19px; padding-top: 4px; }
-  .steps p { color: #dcebe3; margin-top: 4px; }
-  .book-side .tel-line { margin-top: 8px; }
-  .dark a:not(.btn) { color: #fff; }
-  .cal-card { background: #fff; color: var(--ink); border-radius: 18px; padding: 12px; scroll-margin-top: 20px; }
+  .book { padding: 76px 0; }
+  .book .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+  .book-head p { margin-top: 12px; }
+  .steps { margin: 34px 0 0 1.2em; }
+  .steps li { padding-left: 8px; } .steps li + li { margin-top: 20px; }
+  .steps li::marker { font: 600 20px var(--head); color: var(--gold); }
+  .tel-line { margin-top: 32px; }
+  .cal-card { background: #fff; color: var(--ink); padding: 12px; scroll-margin-top: 20px; }
   .cal-card:focus { outline: none; }
   .booking-frame { display: block; width: 100%; height: 820px; border: 0; }
   .booking-loading { padding: 18px 14px 0; font-weight: 700; color: var(--green-dark); }
   .booking-loading[hidden] { display: none; }
   .booking-help { font-size: 17px; padding: 10px 14px 12px; color: var(--muted); }
-  .dark .booking-help a { color: var(--green); font-weight: 600; }
+  .dark .booking-help a { color: var(--green); }
   .dark .cal-card :focus-visible { outline-color: var(--green); }
 
-  /* questions */
-  .faq .wrap { max-width: 800px; }
-  .faq h2 { margin-bottom: 24px; }
-  details { border-top: 1px solid var(--line); }
-  details:last-child { border-bottom: 1px solid var(--line); }
-  summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; list-style: none; cursor: pointer; font-weight: 700; font-size: 20px; line-height: 1.4; padding: 20px 0; color: var(--green-dark); }
+  .faq { border-top: 1px solid var(--line); padding: 84px 0; }
+  .faq .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 44px; align-items: start; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; gap: 20px; list-style: none; font: 500 21px/1.4 var(--head); padding: 18px 0; color: var(--green-dark); cursor: pointer; }
+  details:first-child summary { padding-top: 4px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 4px; border: solid var(--green); border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .2s; }
-  details[open] summary::after { rotate: 225deg; translate: 0 3px; }
-  details p { padding: 0 40px 24px 0; }
+  summary::after { content: '+'; flex: none; font-size: 28px; line-height: 1; color: var(--green); }
+  details[open] summary::after { content: '\2212'; }
+  summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  details p { padding: 0 40px 22px 0; }
 
-  footer.dark { background: var(--green-deep); font-size: 16px; line-height: 1.6; padding: 48px 0 calc(130px + env(safe-area-inset-bottom)); color: #d3e4db; } /* bottom room so the fixed bar never covers the last line */
-  footer .wrap { display: grid; gap: 16px; }
+  footer.dark { background: var(--green-deep); font-size: 16px; line-height: 1.6; padding: 44px 0 calc(44px + env(safe-area-inset-bottom)); color: #d3e4db; }
+  footer .wrap { display: grid; gap: 14px; }
   footer p { max-width: 95ch; }
 
-  /* sticky booking bar: shows once the video is off screen, hides at the calendar */
-  .bar.dark { background: var(--green-deep); }
-  .bar { position: fixed; inset: auto 0 0; z-index: 40; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); visibility: hidden; transform: translateY(100%); transition: transform .25s ease-out, visibility .25s; }
-  .bar.show { visibility: visible; transform: none; }
-  .bar .wrap { display: flex; justify-content: center; align-items: center; gap: 28px; }
-  .bar .btn { font-size: 18px; padding: 14px 26px; }
+  /* "Before you go" pop-up */
+  .leave { margin: auto; width: min(500px, 100% - 40px); border: 0; border-radius: 5px; background: #fff; color: var(--ink); }
+  .leave::backdrop { background: rgba(0, 28, 17, .65); }
+  .leave-box { padding: 38px 40px 32px; }
+  .leave h2 { font-size: 29px; }
+  .leave p { margin: 12px 0 26px; }
+  .leave-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .leave-no { border: 0; background: none; font: 500 18px/1.3 var(--head); color: var(--green); padding: 15px 12px; }
+  .leave-no:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 900px) {
-    section { padding: 64px 0; }
-    .stories-grid, .why .wrap, .book .wrap { grid-template-columns: 1fr; }
-    .covers ul, .docs { grid-template-columns: 1fr; }
-    .why .wrap { gap: 36px; }
-    .why-photo img { aspect-ratio: 5/4; }
-    .book .wrap { gap: 32px; }
+    .open .grid, .stories-grid, .why .wrap, .book .wrap, .faq .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
     /* phone order: heading, calendar, then what happens on the call */
     .book-side { display: contents; }
-    .book-head { order: 1; } .cal-card { order: 2; } .book-steps { order: 3; }
+    .book-head { order: 1; } .cal-card { order: 2; } .book-steps { order: 3; } .steps { margin-top: 0; }
+    .why-text { order: -1; }
   }
   @media (max-width: 600px) {
-    .wrap { width: calc(100% - 36px); }
-    header .wrap { height: 64px; }
-    header img { height: 44px; }
-    .hero { padding: 24px 0 48px; }
-    .hero-bg { bottom: 270px; }
-    .hero-bg svg { height: 70px; }
-    .kicker { font-size: 18px; margin-bottom: 10px; }
-    .hero h1 { margin-bottom: 22px; }
-    .hero .video { width: calc(100% + 12px); margin-inline: -6px; border-radius: 12px; }
-    .poster { grid-template-columns: 1.25fr 1fr; }
-    .poster-title { font-size: 5cqw; }
-    .poster-names { display: none; }
-    .placeholder-tag { font-size: 14px; padding: 8px 12px; }
-    .btn { display: block; }
-    .covers { padding-top: 8px; }
-    .story-list button { grid-template-columns: 108px 1fr; gap: 12px; }
-    .story-list img { width: 108px; }
-    .story-play { width: 64px; height: 64px; }
-    .cal-card { margin-inline: -10px; padding: 8px 4px; }
+    body { font-size: 19px; }
+    .wrap { width: calc(100% - 40px); }
+    html { scroll-padding-top: 68px; }
+    header .wrap { height: 68px; } header img { height: 42px; } header .tel { display: none; }
+    .open { padding: 22px 0 52px; } .open .for { font-size: 18px; margin-bottom: 8px; } .open h1 { margin-bottom: 22px; }
+    .open .video { width: calc(100% + 40px); margin-inline: -20px; }
+    .poster-title { font-size: 7cqw; } .poster-play { padding: 10px 14px; }
+    .placeholder-tag { font-size: 14px; padding: 6px 12px; }
+    .btn { display: block; width: 100%; }
+    .leave-box { padding: 28px 24px 20px; } .leave h2 { font-size: 26px; } .leave-no { width: 100%; }
+    header .btn { width: auto; font-size: 16px; padding: 12px 14px; }
+    .topics { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 20px; }
+    .about { padding: 48px 0 56px; } .about .if { margin-bottom: 40px; }
+    .stories, .why, .book, .faq { padding: 56px 0; }
+    .story-play { width: 64px; height: 52px; }
+    .cal-card { margin-inline: -14px; padding: 8px 2px; }
     .booking-frame { height: 1080px; }
-    .bar-text { display: none; }
-    .bar .btn { flex: 1; }
-    footer.dark { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; }
-  }
+  @media (max-width: 359px) { header img { height: 34px; } header .btn { font-size: 15px; padding: 11px 10px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -232,91 +199,72 @@ fbq('track', 'PageView');
 <header>
   <div class="wrap">
     <a href="https://wildwoodhealth.org/"><img src="assets/wildwood-logo.png" alt="Wildwood Health Institute" width="196" height="86"></a>
-    <a class="tel nowrap" href="tel:+17068201493">(706) 820-1493</a>
+    <div class="head-right">
+      <a class="tel nowrap" href="tel:+17068201493">(706) 820-1493</a>
+      <a href="#book" class="btn">Book your discovery call</a>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0 78C160 30 290 22 430 62s250 44 390 6 250-58 380-22 180 40 240 26v78H0z" fill="#0d5539"/><path d="M0 120c190-44 350-38 520-12s330 22 500-12 300-26 420 8v46H0z" fill="#fff"/></svg>
-  </div>
+<section class="open">
   <div class="wrap">
-    <p class="kicker">For people with Neuropathy or Type 2 Diabetes: watch this before you settle for more medication.</p>
+    <p class="for">A free webinar for people with neuropathy or type&nbsp;2&nbsp;diabetes</p>
     <h1>Discover a 3-step approach that could eliminate your dependence on diabetes medication and insulin.</h1>
-
-    <div class="video" id="webinar">
-      <button class="poster" id="poster" aria-label="Watch the free webinar">
-        <span class="poster-text">
-          <span class="poster-title">A 3-step approach to type 2 diabetes</span>
-          <span class="poster-names">Dr. Greg Steinke, M.D.<br>Dr. John Kelly, M.D.</span>
-          <span class="poster-play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Watch now</span>
-        </span>
-        <span class="poster-faces">
-          <img src="assets/photos/dr-steinke.webp" width="400" height="400" alt="">
-          <img src="assets/photos/dr-kelly.webp" width="400" height="400" alt="">
-        </span>
-      </button>
-      <p class="placeholder-tag" id="placeholderTag" role="status">The webinar video is coming soon</p>
-    </div>
-
-    <div class="hero-cta">
-      <a href="#book" class="btn">Book your discovery call</a>
-      <p class="cta-note">30 minutes, by phone. There's no obligation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="covers">
-  <div class="wrap">
-    <h2>What the webinar covers</h2>
-    <ul>
-      <li><h3>Why your blood sugar keeps climbing</h3><p>Why numbers can rise even when you're eating carefully and doing what you were told, and what insulin resistance has to do with it.</p></li>
-      <li><h3>What's behind the burning, tingling or numbness in your feet</h3><p>How blood sugar and circulation affect your nerves, and what supports nerve health.</p></li>
-      <li><h3>The 3 steps behind Wildwood's approach</h3><p>The same three steps our physicians use with guests, explained in plain language.</p></li>
-      <li><h3>What to ask your doctor next</h3><p>How to bring this up at your next appointment, so it works alongside the care you already have.</p></li>
-    </ul>
-    <div class="docs">
-      <div class="doc">
-        <img src="assets/photos/dr-steinke.webp" width="400" height="400" loading="lazy" alt="Dr. Greg Steinke">
-        <div><h3>Dr. Greg Steinke, M.D., M.P.H.</h3><p>Board-certified in Family and Preventive Medicine, with an emphasis on Lifestyle Medicine.</p></div>
-      </div>
-      <div class="doc">
-        <img src="assets/photos/dr-kelly.webp" width="400" height="400" loading="lazy" alt="Dr. John Kelly">
-        <div><h3>Dr. John Kelly, M.D., M.P.H., FACLM</h3><p>Founding president of the American College of Lifestyle Medicine.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Guest stories, embedded from Wildwood's YouTube channels. Edit the STORIES list in the script. -->
-<section class="stories" id="stories">
-  <div class="wrap">
-    <div class="stories-head">
-      <h2>Guests who came to Wildwood with diabetes</h2>
-    </div>
-    <div class="stories-grid">
+    <div class="grid">
       <div>
-        <div class="story-main" id="storyMain"></div>
-        <div class="story-now" aria-live="polite"><h3 id="storyTitle"></h3><p id="storyText"></p></div>
+        <div class="video" id="webinar">
+          <button class="poster" id="poster" aria-label="Watch the free webinar">
+            <span class="poster-text">
+              <span class="poster-title">A 3-step approach to type 2 diabetes</span>
+              <span class="poster-play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0v12l11-6z" fill="currentColor"/></svg>Watch now</span>
+            </span>
+            <span class="poster-faces">
+              <img src="assets/photos/dr-steinke.webp" width="400" height="400" alt="">
+              <img src="assets/photos/dr-kelly.webp" width="400" height="400" alt="">
+            </span>
+          </button>
+          <p class="placeholder-tag" id="placeholderTag" role="status">The webinar video is coming soon</p>
+        </div>
       </div>
-      <ul class="story-list" id="storyList"></ul>
+      <div class="who">
+        <h2>Your presenters</h2>
+        <dl>
+          <dt>Dr. Greg Steinke, M.D., M.P.H.</dt><dd>Board-certified in Family and Preventive Medicine, with an emphasis on Lifestyle Medicine.</dd>
+          <dt>Dr. John Kelly, M.D., M.P.H., FACLM</dt><dd>Founding president of the American College of Lifestyle Medicine.</dd>
+        </dl>
+        <a href="#book" class="btn">Book your discovery call</a>
+        <p class="small">A free 30-minute phone call. There's no obligation.</p>
+      </div>
     </div>
-    <div class="center"><a href="#book" class="btn">Book your discovery call</a></div>
   </div>
 </section>
 
-<section class="why">
+<section class="about">
   <div class="wrap">
-    <div class="why-photo"><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/Sherman.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood provider in a white coat listening to a guest"></div>
-    <div>
-      <h2>Why people come to Wildwood</h2>
-      <dl>
-        <div><dt>We've done this for over 80 years</dt><dd>Wildwood Health Institute has been helping people recover from chronic disease for more than eight decades.</dd></div>
-        <div><dt>You're seen by a medical team</dt><dd>Guests at our center have visits with a physician or nurse practitioner, and lab work at the start and end of their stay.</dd></div>
-        <div><dt>You learn habits you can keep at home</dt><dd>Plant-based cooking, daily walking, water, rest and simple natural remedies.</dd></div>
-        <div><dt>We care for the whole person</dt><dd>We're a Christian ministry, and people of all faiths are welcome.</dd></div>
-      </dl>
+    <p class="if">If your blood sugar keeps climbing even though you eat carefully, or your feet burn, tingle or go numb, or you don't want to settle for more medication, this webinar is for you.</p>
+    <h2>What the webinar covers</h2>
+    <div class="topics">
+      <div>
+        <img src="assets/photos/topic-meter.jpg" width="1200" height="800" loading="lazy" alt="An older person's hands holding a blood sugar meter">
+        <h3>Why your blood sugar keeps climbing</h3>
+        <p>Why numbers can rise even when you're doing what you were told, and what insulin resistance has to do with it.</p>
+      </div>
+      <div>
+        <img src="assets/photos/topic-sore-foot.jpg" width="1200" height="800" loading="lazy" alt="A person holding their sore foot with both hands">
+        <h3>What's behind the burning, tingling or numbness in your feet</h3>
+        <p>How blood sugar and circulation affect your nerves, and what supports nerve health.</p>
+      </div>
+      <div>
+        <img src="assets/photos/topic-wildwood-walk.jpg" width="1200" height="800" loading="lazy" alt="Two people talking as they walk down a tree-lined road at Wildwood">
+        <h3>The 3 steps behind Wildwood's approach</h3>
+        <p>The same three steps our physicians use with guests, explained in plain language.</p>
+      </div>
+      <div>
+        <img src="assets/photos/topic-doctor.jpg" width="1200" height="800" loading="lazy" alt="A doctor smiling and listening to a patient">
+        <h3>What to ask your doctor next</h3>
+        <p>How to bring this up at your next appointment, so it works alongside the care you already have.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -327,7 +275,7 @@ fbq('track', 'PageView');
     <div class="book-side">
       <div class="book-head">
         <h2>Book your discovery call</h2>
-        <p>Choose a day and time that suit you. Our team will call the number you enter.</p>
+        <p>Choose a day and time that suit you. The call is free, and our team will call the number you enter.</p>
       </div>
       <div class="book-steps">
         <ol class="steps">
@@ -347,14 +295,48 @@ fbq('track', 'PageView');
   </div>
 </section>
 
+<!-- Guest stories, embedded from Wildwood's YouTube channels. Edit the STORIES list in the script. -->
+<section class="stories" id="stories">
+  <div class="wrap">
+    <h2>Guests who came to Wildwood with diabetes</h2>
+    <div class="stories-grid">
+      <div>
+        <div class="story-main" id="storyMain"></div>
+        <div class="story-now" aria-live="polite"><h3 id="storyTitle"></h3><p id="storyText"></p></div>
+      </div>
+      <ul class="story-list" id="storyList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="why-photo">
+      <figure><img src="https://wildwoodhealth.com/wp-content/uploads/2019/12/Sherman.jpg" width="1280" height="1140" loading="lazy" alt="A Wildwood provider in a white coat listening to a guest"><figcaption>A visit with one of our providers</figcaption></figure>
+      <figure><img src="assets/photos/campus.webp" width="1000" height="350" loading="lazy" alt="The Wildwood campus seen from the air, with fields and woods"><figcaption>Our campus in Wildwood, Georgia</figcaption></figure>
+    </div>
+    <div class="why-text">
+      <h2>Why people come to Wildwood</h2>
+      <dl>
+        <div><dt>We've done this for over 80 years</dt><dd>Wildwood Health Institute has been helping people recover from chronic disease for more than eight decades.</dd></div>
+        <div><dt>You're seen by a medical team</dt><dd>Guests at our center have visits with a physician or nurse practitioner, and lab work at the start and end of their stay.</dd></div>
+        <div><dt>You learn habits you can keep at home</dt><dd>Plant-based cooking, daily walking, water, rest and simple natural remedies.</dd></div>
+        <div><dt>We care for the whole person</dt><dd>We're a Christian ministry, and people of all faiths are welcome.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Questions</h2>
+    <div>
     <details><summary>Do I need to watch the webinar before I book?</summary><p>We recommend it. It explains our approach, so you can use the call for your own questions. But you can book whenever you're ready.</p></details>
     <details><summary>Do I have to sign up for anything on the call?</summary><p>No. If you'd like to go further, we'll explain our programs and what they cost. There's no obligation.</p></details>
     <details><summary>Should I stop taking my medication?</summary><p>No. Please don't change any medication without talking to your doctor. Medication changes should always be made under medical supervision.</p></details>
     <details><summary>I have type 1 diabetes. Is this for me?</summary><p>Type 1 can't be reversed, but the same habits can still help with blood sugar control and overall health. You're welcome to watch and to talk with us.</p></details>
     <details><summary>Can a family member join the call?</summary><p>Yes, and many people find it helpful.</p></details>
+    </div>
   </div>
 </section>
 </main>
@@ -368,9 +350,16 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
-<div class="bar dark" id="bar">
-  <div class="wrap"><span class="bar-text">Have questions after the webinar? Talk with our team.</span><a href="#book" class="btn">Book your discovery call</a></div>
-</div>
+<dialog class="leave" id="leave" aria-labelledby="leaveTitle">
+  <div class="leave-box">
+    <h2 id="leaveTitle">Before you go, would you like to talk with us?</h2>
+    <p>Book a free 30-minute discovery call and ask our team your questions about diabetes or neuropathy. There's no obligation.</p>
+    <div class="leave-actions">
+      <a href="#book" class="btn">Book a free discovery call</a>
+      <button class="leave-no" type="button">No, thanks</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 /* ============ SETTINGS: edit these ============ */
@@ -383,9 +372,9 @@ const CONFIG = {
 // Guest stories. The first one is shown large when the page opens.
 const STORIES = [
   { id: 'R_PX1gGuqjU', title: 'Daniel came off insulin', text: 'Daniel, a registered nurse, had diabetes for over 30 years and was taking 12 medications a day. At Wildwood, he came off insulin.' },
-  { id: 'EMo9XgYyGI0', title: 'Rodney lowered his blood sugar naturally', length: '1:36' },
-  { id: 'FLqFzCYqCcg', title: 'Sean asks: is reversing type 2 diabetes real?', length: '17:52' },
-  { id: 'u-9nB9RZeSg', title: '"My A1C and diabetes kept getting worse"', length: '2:32' }
+  { id: 'EMo9XgYyGI0', title: 'Rodney lowered his blood sugar naturally', length: '1:36', text: 'Rodney tells his story in under two minutes.' },
+  { id: 'FLqFzCYqCcg', title: 'Sean asks: is reversing type 2 diabetes real?', length: '17:52', text: 'A longer conversation, about 18 minutes.' },
+  { id: 'u-9nB9RZeSg', title: '"My A1C and diabetes kept getting worse"', length: '2:32', text: 'A guest story, two and a half minutes.' }
 ];
 
 const $ = id => document.getElementById(id);
@@ -433,7 +422,7 @@ function showStory(i, play) {
   }
   const b = document.createElement('button');
   b.setAttribute('aria-label', 'Play video: ' + s.title);
-  b.innerHTML = `<img src="${thumb(s.id, 'maxresdefault')}" alt="" loading="lazy"><span class="story-play"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#146647"/></svg></span>`;
+  b.innerHTML = `<img src="${thumb(s.id, 'maxresdefault')}" alt="" loading="lazy"><span class="story-play"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#002c1b"/></svg></span>`;
   b.addEventListener('click', () => { showStory(i, true); main.firstChild.focus(); });
   main.replaceChildren(b);
 }
@@ -443,19 +432,12 @@ STORIES.forEach((s, i) => {
   b.querySelector('b').textContent = s.title;
   b.addEventListener('click', () => {
     showStory(i, true);
-    if (main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'center' }); // phones: the player sits above the list
+    if (main.getBoundingClientRect().top < 84) main.scrollIntoView({ block: 'center' }); // phones: the player sits above the list
   });
   li.append(b); list.append(li);
 });
 showStory(0);
 
-/* ============ Booking bar: hidden while the video or the calendar is on screen ============ */
-const seen = { webinar: true, book: false };
-const watcher = new IntersectionObserver(es => {
-  es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
-  $('bar').classList.toggle('show', !seen.webinar && !seen.book);
-});
-watcher.observe(webinar); watcher.observe($('book'));
 
 // "Book" buttons scroll to the booking section and move keyboard focus to the calendar
 document.addEventListener('click', e => {
@@ -484,7 +466,29 @@ addEventListener('message', e => {
   if (booked || !/^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq\.com|msgsndr\.com)$/.test(e.origin)) return;
   if (!Array.isArray(e.data) || e.data[0] !== 'msgsndr-booking-complete') return;
   booked = true;
+  skipLeave();
   track('Schedule');
+});
+
+/* ============ "Before you go" pop-up: computers only, once per visit ============ */
+// Opens when the mouse leaves through the top of the page, on its way to the tab or address bar.
+// Phones give no sign that someone is about to leave, so it never opens there.
+const leave = $('leave');
+let leaveDone = false;
+try { leaveDone = !!sessionStorage.getItem('ww_leave'); } catch {}
+function skipLeave() {
+  leaveDone = true;
+  try { sessionStorage.setItem('ww_leave', '1'); } catch {}
+}
+document.addEventListener('mouseout', e => {
+  if (leaveDone || e.relatedTarget || e.clientY > 10 || performance.now() < 10000) return;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (document.activeElement.id === 'wildwood-booking') return; // they're in the middle of booking
+  skipLeave();
+  leave.showModal();
+});
+leave.addEventListener('click', e => {
+  if (e.target === leave || e.target.closest('.leave-no, .btn')) leave.close();
 });
 
 $('yr').textContent = new Date().getFullYear();
