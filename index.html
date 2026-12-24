@@ -69,7 +69,7 @@ fbq('track', 'PageView');
   .open h1 { max-width: 23em; text-wrap: balance; margin-bottom: 34px; }
   .open .grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 44px; }
   .video { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--green-dark); container-type: inline-size; }
-  .video iframe, .story-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video iframe, .video video, .story-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: var(--green-dark); color: #fff; text-align: left; display: grid; grid-template-columns: 1fr 28.125cqw; }
   .poster:focus-visible { outline-offset: -6px; }
   .poster-text { padding: 5cqw 3cqw 0 5cqw; }
@@ -364,8 +364,10 @@ fbq('track', 'PageView');
 <script>
 /* ============ SETTINGS: edit these ============ */
 const CONFIG = {
-  // The webinar recording: the 11-character ID from its YouTube link (watch?v=XXXXXXXXXXX).
-  // While this is empty the page shows the placeholder.
+  // The webinar recording, stored with the page, and its captions.
+  webinarFile: 'assets/video/webinar.mp4',
+  webinarCaptions: 'assets/video/webinar.vtt',
+  // To play it from YouTube instead, put the 11-character ID from its link here (watch?v=XXXXXXXXXXX).
   webinarVideoId: ''
 };
 
@@ -390,18 +392,38 @@ const player = (id, title) => {
 
 /* ============ Webinar video ============ */
 const webinar = $('webinar'), poster = $('poster');
-if (CONFIG.webinarVideoId) webinar.classList.add('ready');
+const hasWebinar = CONFIG.webinarVideoId || CONFIG.webinarFile;
+const webinarTitle = 'Wildwood webinar: a 3-step approach to type 2 diabetes';
+let webinarVideo; // kept, so the webinar resumes where the visitor left it
+function webinarPlayer() {
+  if (CONFIG.webinarVideoId) return player(CONFIG.webinarVideoId, webinarTitle);
+  if (!webinarVideo) {
+    const v = webinarVideo = document.createElement('video');
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute('aria-label', webinarTitle);
+    v.src = CONFIG.webinarFile;
+    const t = document.createElement('track');
+    t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = CONFIG.webinarCaptions;
+    v.append(t);
+  }
+  return webinarVideo;
+}
+if (hasWebinar) webinar.classList.add('ready');
 poster.addEventListener('click', () => {
-  if (!CONFIG.webinarVideoId) { $('placeholderTag').textContent = 'The webinar video isn\'t here yet. Please check back soon.'; return; }
+  if (!hasWebinar) { $('placeholderTag').textContent = 'The webinar video isn\'t here yet. Please check back soon.'; return; }
   showStory(current); // stops a guest story if one is playing
-  const f = player(CONFIG.webinarVideoId, 'Wildwood webinar: a 3-step approach to type 2 diabetes');
+  const f = webinarPlayer();
   poster.replaceWith(f);
+  if (f.play) f.play().catch(() => {}); // if the browser blocks it, the controls are there
   f.focus();
   track('ViewContent');
 });
 function stopWebinar() {
-  const f = webinar.querySelector('iframe');
-  if (f) f.replaceWith(poster);
+  const f = webinar.querySelector('iframe, video');
+  if (!f) return;
+  if (f.pause) f.pause();
+  f.replaceWith(poster);
 }
 
 /* ============ Guest stories: one player, one list ============ */
