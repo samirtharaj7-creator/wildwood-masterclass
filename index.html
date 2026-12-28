@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Webinar: A 3-Step Approach to Type 2 Diabetes | Wildwood Health Institute</title>
-<meta name="description" content="Watch Wildwood Health Institute's free webinar on a 3-step diet and lifestyle approach for type 2 diabetes and neuropathy, then book a call with our team.">
-<meta property="og:title" content="Free Webinar: A 3-Step Approach to Type 2 Diabetes">
-<meta property="og:description" content="Watch the free webinar from Wildwood Health Institute, then book a call with our team.">
+<title>What's Pushing Your Blood Sugar Up? Free Webinar | Wildwood Health Institute</title>
+<meta name="description" content="Two physicians explain what drives type 2 diabetes and neuropathy, and what you can start changing at your next meal. Watch the free webinar from Wildwood Health Institute.">
+<meta property="og:title" content="What's pushing your blood sugar up? Free webinar">
+<meta property="og:description" content="Two physicians explain what drives type 2 diabetes and neuropathy, and what you can start changing at your next meal.">
 <meta property="og:image" content="https://webinar.wildwoodhealth.com/assets/wildwood-logo.png">
 <meta name="theme-color" content="#013f27">
 <link rel="icon" href="assets/wildwood-logo.png">
@@ -66,7 +66,8 @@ fbq('track', 'PageView');
   /* opening: the headline, then the video with its two doctors beside it */
   .open { padding: 34px 0 76px; }
   .open .for { font-size: 21px; color: var(--muted); margin-bottom: 10px; }
-  .open h1 { max-width: 23em; text-wrap: balance; margin-bottom: 34px; }
+  .open h1 { max-width: 23em; text-wrap: balance; margin-bottom: 14px; }
+  .open .sub { font-size: 21px; line-height: 1.5; max-width: 38em; text-wrap: pretty; margin-bottom: 32px; }
   .open .grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 44px; }
   .video { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--green-dark); container-type: inline-size; }
   .video iframe, .video video, .story-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -176,7 +177,7 @@ fbq('track', 'PageView');
     .wrap { width: calc(100% - 40px); }
     html { scroll-padding-top: 68px; }
     header .wrap { height: 68px; } header img { height: 42px; } header .tel { display: none; }
-    .open { padding: 22px 0 52px; } .open .for { font-size: 18px; margin-bottom: 8px; } .open h1 { margin-bottom: 22px; }
+    .open { padding: 22px 0 52px; } .open .for { font-size: 18px; margin-bottom: 8px; } .open h1 { margin-bottom: 12px; } .open .sub { font-size: 19px; margin-bottom: 22px; }
     .open .video { width: calc(100% + 40px); margin-inline: -20px; }
     .poster-title { font-size: 7cqw; } .poster-play { padding: 10px 14px; }
     .placeholder-tag { font-size: 14px; padding: 6px 12px; }
@@ -210,13 +211,14 @@ fbq('track', 'PageView');
 <section class="open">
   <div class="wrap">
     <p class="for">A free webinar for people with neuropathy or type&nbsp;2&nbsp;diabetes</p>
-    <h1>Discover a 3-step approach that could eliminate your dependence on diabetes medication and insulin.</h1>
+    <h1>You've been told your blood sugar is high. Has anyone told you what's pushing it up?</h1>
+    <p class="sub">Two physicians explain what drives type&nbsp;2&nbsp;diabetes and neuropathy, and what you can start changing at your next meal.</p>
     <div class="grid">
       <div>
         <div class="video" id="webinar">
           <button class="poster" id="poster" aria-label="Watch the free webinar">
             <span class="poster-text">
-              <span class="poster-title">A 3-step approach to type 2 diabetes</span>
+              <span class="poster-title">What's pushing your blood sugar up?</span>
               <span class="poster-play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0v12l11-6z" fill="currentColor"/></svg>Watch now</span>
             </span>
             <span class="poster-faces">
@@ -257,8 +259,8 @@ fbq('track', 'PageView');
       </div>
       <div>
         <img src="assets/photos/topic-wildwood-walk.jpg" width="1200" height="800" loading="lazy" alt="Two people talking as they walk down a tree-lined road at Wildwood">
-        <h3>The 3 steps behind Wildwood's approach</h3>
-        <p>The same three steps our physicians use with guests, explained in plain language.</p>
+        <h3>What to change first</h3>
+        <p>How you eat, a short walk after meals, and which carbohydrates raise blood sugar fastest.</p>
       </div>
       <div>
         <img src="assets/photos/topic-doctor.jpg" width="1200" height="800" loading="lazy" alt="A doctor smiling and listening to a patient">
@@ -393,7 +395,7 @@ const player = (id, title) => {
 /* ============ Webinar video ============ */
 const webinar = $('webinar'), poster = $('poster');
 const hasWebinar = CONFIG.webinarVideoId || CONFIG.webinarFile;
-const webinarTitle = 'Wildwood webinar: a 3-step approach to type 2 diabetes';
+const webinarTitle = "Wildwood webinar: What's pushing your blood sugar up?";
 let webinarVideo; // kept, so the webinar resumes where the visitor left it
 function webinarPlayer() {
   if (CONFIG.webinarVideoId) return player(CONFIG.webinarVideoId, webinarTitle);
